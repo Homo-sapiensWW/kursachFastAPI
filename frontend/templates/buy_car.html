@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <title>Купити автомобіль - AutoMarket</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="../static/css/style.css">
 </head>
 <body>
     <!-- Бургер-меню -->
@@ -12,12 +12,7 @@
         <label class="menu-btn" for="menu-toggle">
             <span></span>
         </label>
-        <ul class="menubox">
-            <li><a class="menu-item" href="/">Головна</a></li>
-            <li><a class="menu-item" href="/profile">Мій кабінет</a></li>
-            <li><a class="menu-item" href="/logout">Вихід ({{ session.name }})</a></li>
-            <li><a class="menu-item" href="#">Контакти</a></li>
-        </ul>
+        <ul class="menubox" id="menu"></ul>
     </div>
 
     <div id="header">
@@ -27,67 +22,186 @@
 
     <div class="form-container">
         <h2>Купити автомобіль</h2>
-        
-        {% if success %}
-        <div class="success-message">
-            ✓ Ваша заявка успішно відправлена! Наш менеджер зв'яжеться з вами найближчим часом.
-        </div>
-        <a href="/" class="btn-back" style="display: block; text-align: center; margin-top: 20px;">Повернутися на головну</a>
-        <a href="/profile" class="btn-buy" style="display: block; text-align: center; margin-top: 10px; text-decoration: none;">Мій кабінет</a>
-        
-        {% else %}
-        
-        <!-- Превью автомобіля -->
-        <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; margin-bottom: 25px; border-left: 4px solid #ff6600;">
-            <h3 style="color: #ff6600; margin: 0 0 15px 0;">{{ car.namemark }} {{ car.namemodel }} {{ car.yearrelease }}</h3>
-            <p style="color: #666; margin: 5px 0;">Пробіг: {{ "{:,}".format(car.mileage).replace(',', ' ') }} км</p>
-            <p style="color: #666; margin: 5px 0;">Двигун: {{ car.enginecapacity }} L {{ car.enginetype }}</p>
-            <p style="color: #666; margin: 5px 0;">Коробка: {{ car.transmission }}</p>
-            
-            {% if discount > 0 %}
-            <p style="color: #999; text-decoration: line-through; margin-top: 10px;">Звичайна ціна: {{ "{:,}".format(car.price|int).replace(',', ' ') }} USD</p>
-            <p style="color: #4CAF50; font-weight: bold; margin: 5px 0;">🎉 Ваша знижка: {{ discount }}%</p>
-            <p style="font-size: 22px; color: #ff6600; font-weight: bold; margin-top: 5px;">{{ "{:,}".format(discounted_price|int).replace(',', ' ') }} USD</p>
-            {% else %}
-            <p style="font-size: 22px; color: #ff6600; font-weight: bold; margin-top: 10px;">{{ "{:,}".format(car.price|int).replace(',', ' ') }} USD</p>
-            {% endif %}
+
+        <!-- Помилка завантаження (машину не знайдено і т.п.) -->
+        <div id="load-error" style="display: none;">
+            <div class="error-message" id="load-error-text"></div>
+            <a href="index.html" class="btn-back" style="display: block; text-align: center; margin-top: 20px;">Повернутися на головну</a>
         </div>
 
-        <!-- Інформаційне повідомлення -->
-        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 20px; color: #1976d2;">
-            ℹ️ Заповніть форму і наш менеджер зв'яжеться з вами для підтвердження покупки
+        <!-- Успіх -->
+        <div id="success" style="display: none;">
+            <div class="success-message">
+                ✓ Ваша заявка успішно відправлена! Наш менеджер зв'яжеться з вами найближчим часом.
+            </div>
+            <a href="index.html" class="btn-back" style="display: block; text-align: center; margin-top: 20px;">Повернутися на головну</a>
+            <a href="profile.html" class="btn-buy" style="display: block; text-align: center; margin-top: 10px; text-decoration: none;">Мій кабінет</a>
         </div>
-        
-        {% if error %}
-        <div class="error-message">✗ Помилка: {{ error }}</div>
-        {% endif %}
 
-        <!-- Форма -->
-        <form action="/buy_car/{{ car.id_auto }}" method="POST">
-            <div class="form-group">
-                <label>Ваше ім'я</label>
-                <input type="text" name="name" value="{{ user.name }}" readonly style="background-color: #f0f0f0; color: #555;">
+        <!-- Основний вміст -->
+        <div id="content" style="display: none;">
+            <!-- Превью автомобіля -->
+            <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; margin-bottom: 25px; border-left: 4px solid #ff6600;">
+                <h3 id="car-title" style="color: #ff6600; margin: 0 0 15px 0;"></h3>
+                <p id="car-mileage" style="color: #666; margin: 5px 0;"></p>
+                <p id="car-engine" style="color: #666; margin: 5px 0;"></p>
+                <p id="car-transmission" style="color: #666; margin: 5px 0;"></p>
+
+                <p id="old-price" style="color: #999; text-decoration: line-through; margin-top: 10px; display: none;"></p>
+                <p id="discount-text" style="color: #4CAF50; font-weight: bold; margin: 5px 0; display: none;"></p>
+                <p id="final-price" style="font-size: 22px; color: #ff6600; font-weight: bold; margin-top: 10px;"></p>
             </div>
 
-            <div class="form-group">
-                <label>Телефон</label>
-                <input type="tel" name="phone" value="{{ user.phone }}" readonly style="background-color: #f0f0f0; color: #555;">
+            <!-- Інформаційне повідомлення -->
+            <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 20px; color: #1976d2;">
+                ℹ️ Заповніть форму і наш менеджер зв'яжеться з вами для підтвердження покупки
             </div>
 
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" name="email" value="{{ user.email }}" readonly style="background-color: #f0f0f0; color: #555;">
-            </div>
+            <div class="error-message" id="error" style="display: none;"></div>
 
-            <div class="form-group">
-                <label>Адреса доставки</label>
-                <input type="text" name="address" value="{{ user.address }}" placeholder="м. Харків, вул. Сумська, 10">
-            </div>
+            <!-- Форма -->
+            <form id="buy-form">
+                <div class="form-group">
+                    <label>Ваше ім'я</label>
+                    <input type="text" id="f-name" readonly style="background-color: #f0f0f0; color: #555;">
+                </div>
 
-            <button type="submit" class="btn-submit">Підтвердити замовлення</button>
-            <a href="/" class="btn-back" style="display: block; text-align: center; margin-top: 15px;">Скасувати</a>
-        </form>
-        {% endif %}
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="f-phone" readonly style="background-color: #f0f0f0; color: #555;">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="f-email" readonly style="background-color: #f0f0f0; color: #555;">
+                </div>
+
+                <div class="form-group">
+                    <label>Адреса доставки</label>
+                    <input type="text" id="f-address" placeholder="м. Харків, вул. Сумська, 10">
+                </div>
+
+                <button type="submit" class="btn-submit" id="submit-btn">Підтвердити замовлення</button>
+                <a href="index.html" class="btn-back" style="display: block; text-align: center; margin-top: 15px;">Скасувати</a>
+            </form>
+        </div>
     </div>
+
+    <script src="../static/js/api.js"></script>
+    <script>
+        renderMenu();
+
+        // Тільки клієнт може купувати
+        if (getRole() !== 'client') {
+            location.href = 'login.html';
+        }
+
+        const carId = new URLSearchParams(location.search).get('id');
+        const carsBase = ROUTES.cars.replace(/\/$/, '');
+
+        function formatNumber(n) {
+            return Math.round(Number(n)).toLocaleString('uk-UA');
+        }
+
+        function showLoadError(text) {
+            document.getElementById('load-error-text').textContent = '✗ ' + text;
+            document.getElementById('load-error').style.display = 'block';
+        }
+
+        async function init() {
+            if (!carId) {
+                showLoadError('Не вказано автомобіль');
+                return;
+            }
+
+            const [carRes, marksRes, modelsRes, profileRes] = await Promise.all([
+                apiFetch(carsBase + '/' + carId),
+                apiFetch(ROUTES.marks),
+                apiFetch(ROUTES.models),
+                apiFetch(ROUTES.profile)
+            ]);
+
+            if (carRes.status === 404) {
+                showLoadError('Машина не знайдена або вже зарезервована чи продана');
+                return;
+            }
+            if (!carRes.ok || !marksRes.ok || !modelsRes.ok || !profileRes.ok) {
+                showLoadError('Не вдалося завантажити дані (помилка ' +
+                    [carRes, marksRes, modelsRes, profileRes].find(r => !r.ok).status + ')');
+                return;
+            }
+
+            const car = await carRes.json();
+            const marks = await marksRes.json();
+            const models = await modelsRes.json();
+            const profile = await profileRes.json();
+            const client = profile.client;
+
+            // Название: марка + модель + год
+            const model = models.find(m => m.id_model === car.id_model);
+            const markId = model ? (model.id_mark ?? model.mark_id) : null;
+            const mark = marks.find(m => (m.mark_id ?? m.id_mark) === markId);
+            const title = [mark ? mark.name_mark : '', model ? model.name_model : '', car.year_release]
+                .join(' ').trim();
+
+            document.getElementById('car-title').textContent = title;
+            document.getElementById('car-mileage').textContent = 'Пробіг: ' + formatNumber(car.mileage) + ' км';
+            document.getElementById('car-engine').textContent = 'Двигун: ' + car.engine_capacity + ' L ' + car.engine_type;
+            document.getElementById('car-transmission').textContent = 'Коробка: ' + car.transmission;
+
+            // Цена и скидка (только для показа, итоговую цену считает сервер)
+            const price = Number(car.price);
+            const discount = Number(client.discount);
+            if (discount > 0) {
+                document.getElementById('old-price').textContent = 'Звичайна ціна: ' + formatNumber(price) + ' USD';
+                document.getElementById('old-price').style.display = 'block';
+                document.getElementById('discount-text').textContent = '🎉 Ваша знижка: ' + discount + '%';
+                document.getElementById('discount-text').style.display = 'block';
+                document.getElementById('final-price').textContent = formatNumber(price * (1 - discount / 100)) + ' USD';
+            } else {
+                document.getElementById('final-price').textContent = formatNumber(price) + ' USD';
+            }
+
+            // Данные клиента
+            document.getElementById('f-name').value = client.name_client || '';
+            document.getElementById('f-phone').value = client.phone_client || '';
+            document.getElementById('f-email').value = client.email || '';
+            document.getElementById('f-address').value = client.address_client || '';
+
+            document.getElementById('content').style.display = 'block';
+        }
+
+        const errorBox = document.getElementById('error');
+        function showError(text) {
+            errorBox.textContent = '✗ Помилка: ' + text;
+            errorBox.style.display = 'block';
+        }
+
+        document.getElementById('buy-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorBox.style.display = 'none';
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;   // защита от двойного нажатия
+
+            try {
+                const res = await apiFetch(carsBase + '/' + carId + '/buy_car', { method: 'POST' });
+                if (res.ok) {
+                    document.getElementById('content').style.display = 'none';
+                    document.getElementById('success').style.display = 'block';
+                    return;
+                }
+                if (res.status === 409) showError('Авто вже зарезервовано іншим клієнтом');
+                else if (res.status === 404) showError('Автомобіль не знайдено');
+                else if (res.status === 403) showError('Купувати можуть тільки клієнти');
+                else showError('Помилка сервера (' + res.status + ')');
+                btn.disabled = false;
+            } catch (err) {
+                showError('Не вдалося зв\'язатися із сервером');
+                btn.disabled = false;
+            }
+        });
+
+        init();
+    </script>
 </body>
 </html>
