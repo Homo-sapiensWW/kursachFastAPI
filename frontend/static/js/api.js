@@ -4,7 +4,12 @@ const ROUTES = {
     login: '/auth/login',    // если у роутера есть prefix, например '/auth' -> '/auth/login'
     cars: '/cars',     // список машин
     marks: '/cars/marks',   // список марок
-    models: '/cars/models'  // список моделей
+    models: '/cars/models',  // список моделей
+    registerClient: '/auth/register/client',
+    profile: '/client/about_me',
+    createMark: '/cars/add_mark',
+    createModel: '/cars/add_model',
+    addCar: '/cars/add_car'
 };
 // ==============================================
 
