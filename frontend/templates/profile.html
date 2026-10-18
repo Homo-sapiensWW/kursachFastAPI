@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <title>Мій кабінет - AutoMarket</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="../static/css/style.css">
     <style>
         .stats-grid {
             display: grid;
@@ -11,7 +11,7 @@
             gap: 15px;
             margin-bottom: 20px;
         }
-        
+
         .stat-card {
             background: white;
             padding: 20px;
@@ -19,20 +19,20 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             text-align: center;
         }
-        
+
         .stat-card h4 {
             margin: 0 0 10px 0;
             color: #666;
             font-size: 14px;
             font-weight: normal;
         }
-        
+
         .stat-card .number {
             font-size: 36px;
             font-weight: bold;
             color: #ff6600;
         }
-        
+
         .discount-badge {
             background: linear-gradient(135deg, #4CAF50, #45a049);
             color: white;
@@ -49,114 +49,172 @@
         <label class="menu-btn" for="menu-toggle">
             <span></span>
         </label>
-        <ul class="menubox">
-            <li><a class="menu-item" href="/">Головна</a></li>
-            <li><a class="menu-item" href="/profile">Мій кабінет</a></li>
-            <li><a class="menu-item" href="/logout">Вихід ({{ client.NameClient }})</a></li>
-            <li><a class="menu-item" href="#">Контакти</a></li>
-        </ul>
+        <ul class="menubox" id="menu"></ul>
     </div>
 
     <div id="header">
         <h1>AutoMarket</h1>
         <p>Особистий кабінет</p>
     </div>
-    
+
     <div id="content" style="max-width: 1000px; margin: 0 auto; padding: 20px;">
-        <!-- Карточка с данными клиента -->
-        <div style="background: white; padding: 25px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-            <h3 style="margin: 0 0 15px 0; color: #ff6600; border-bottom: 2px solid #ff6600; padding-bottom: 10px;">
-                👤 Мої дані
-            </h3>
-            <p style="margin: 10px 0; color: #666;"><strong>Ім'я:</strong> {{ client.NameClient }}</p>
-            <p style="margin: 10px 0; color: #666;"><strong>Телефон:</strong> {{ client.PhoneClient }}</p>
-            <p style="margin: 10px 0; color: #666;">
-                <strong>Знижка:</strong> 
-                {% if client.Discount > 0 %}
-                <span class="discount-badge">{{ client.Discount }}%</span>
-                {% else %}
-                <span style="color: #999;">Немає</span>
-                {% endif %}
-            </p>
-            {% if client.Discount > 0 %}
-            <p style="margin: 10px 0; font-size: 12px; color: #4CAF50;">
-                ✨ Ви отримали знижку після 2 покупок!
-            </p>
-            {% endif %}
-        </div>
 
-        <!-- Статистика покупок (УПРОЩЕНО - БЕЗ JINJA2 ФИЛЬТРОВ) -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h4>Всього покупок</h4>
-                <div class="number">{{ total_deals }}</div>
-            </div>
-            
-            <div class="stat-card">
-                <h4>Підтверджених</h4>
-                <div class="number" style="color: #4CAF50;">
-                    {{ confirmed_deal }}
-                </div>
-            </div>
-            
-            <div class="stat-card">
-                <h4>Загальна сума</h4>
-                <div class="number" style="font-size: 24px;">
-                    {% if total_revenue %}
-                        {{ "{:,}".format(total_revenue|int).replace(',', ' ') }}
-                    {% else %}
-                        0
-                    {% endif %}
-                    <span style="font-size: 14px; color: #999;">USD</span>
-                </div>
-            </div>
-        </div>
+        <div class="error-message" id="error" style="display: none;"></div>
 
-        <!-- История заказов -->
-        <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-            <h3 style="margin: 0 0 20px 0; color: #ff6600; border-bottom: 2px solid #ff6600; padding-bottom: 10px;">
-                📋 Історія замовлень
-            </h3>
-            
-            {% if deals %}
-            {% for deal in deals %}
-            <div class="car-card">
-                <div class="car-image">
-                    {% if deal.photopath %}
-                        <img src="{{ url_for('static', filename=deal.photopath) }}" alt="Фото авто">
-                    {% else %}
-                        <div class="image-placeholder">Фото відсутнє</div>
-                    {% endif %}
+        <div id="profile-body" style="display: none;">
+            <!-- Карточка с данными клиента -->
+            <div style="background: white; padding: 25px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <h3 style="margin: 0 0 15px 0; color: #ff6600; border-bottom: 2px solid #ff6600; padding-bottom: 10px;">
+                    👤 Мої дані
+                </h3>
+                <p style="margin: 10px 0; color: #666;"><strong>Ім'я:</strong> <span id="c-name"></span></p>
+                <p style="margin: 10px 0; color: #666;"><strong>Телефон:</strong> <span id="c-phone"></span></p>
+                <p style="margin: 10px 0; color: #666;">
+                    <strong>Знижка:</strong>
+                    <span id="c-discount"></span>
+                </p>
+                <p id="discount-note" style="margin: 10px 0; font-size: 12px; color: #4CAF50; display: none;">
+                    ✨ Ви отримали знижку після 2 покупок!
+                </p>
+            </div>
+
+            <!-- Статистика покупок -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Всього покупок</h4>
+                    <div class="number" id="s-total"></div>
                 </div>
-                
-                <div class="car-info">
-                    <h4>{{ deal.namemark }} {{ deal.namemodel }} ({{ deal.yearrelease }})</h4>
-                    <p>Статус: 
-                        {% if deal.dealstatus == 'Confirmed' %}
-                        <span style="color: green; font-weight: bold;">Куплено</span>
-                        {% else %}
-                        <span style="color: orange; font-weight: bold;">В обробці</span>
-                        {% endif %}
-                    </p>
-                    <p>Дата: {{ deal.datedeal }}</p>
-                    <p class="price">{{ deal.soldprice }} USD</p>
+
+                <div class="stat-card">
+                    <h4>Підтверджених</h4>
+                    <div class="number" style="color: #4CAF50;" id="s-confirmed"></div>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Загальна сума</h4>
+                    <div class="number" style="font-size: 24px;">
+                        <span id="s-sum"></span>
+                        <span style="font-size: 14px; color: #999;">USD</span>
+                    </div>
                 </div>
             </div>
-            {% endfor %}
-        {% else %}
-                <div style="text-align: center; padding: 40px; color: #999;">
+
+            <!-- История заказов -->
+            <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <h3 style="margin: 0 0 20px 0; color: #ff6600; border-bottom: 2px solid #ff6600; padding-bottom: 10px;">
+                    📋 Історія замовлень
+                </h3>
+
+                <div id="history"></div>
+
+                <div id="history-empty" style="display: none; text-align: center; padding: 40px; color: #999;">
                     <p style="font-size: 18px;">📭</p>
                     <p>Ви ще нічого не замовляли</p>
-                    <a href="/" class="btn-buy" style="display: inline-block; margin-top: 15px; text-decoration: none;">
+                    <a href="index.html" class="btn-buy" style="display: inline-block; margin-top: 15px; text-decoration: none;">
                         Переглянути каталог
                     </a>
                 </div>
-            {% endif %}
-        </div>
-        
-        <div style="text-align: center; margin-top: 30px;">
-            <a href="/" class="btn-back" style="display: inline-block;">Повернутися до каталогу</a>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="index.html" class="btn-back" style="display: inline-block;">Повернутися до каталогу</a>
+            </div>
         </div>
     </div>
+
+    <script src="../static/js/api.js"></script>
+    <script>
+        renderMenu();
+
+        // Тільки клієнт має особистий кабінет
+        if (getRole() !== 'client') {
+            location.href = 'login.html';
+        }
+
+        // помощник: создать элемент с классом и текстом (textContent защищает от XSS)
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+        }
+
+        function money(n) {
+            return Number(n).toLocaleString('uk-UA', { maximumFractionDigits: 2 });
+        }
+
+        function buildDeal(d) {
+            const card = el('div', 'car-card');
+
+            const imageBox = el('div', 'car-image');
+            if (d.photo_path) {
+                const img = document.createElement('img');
+                img.src = '../static/' + d.photo_path;
+                img.alt = 'Фото авто';
+                imageBox.appendChild(img);
+            } else {
+                imageBox.appendChild(el('div', 'image-placeholder', 'Фото відсутнє'));
+            }
+
+            const info = el('div', 'car-info');
+            info.appendChild(el('h4', null, d.mark + ' ' + d.model + ' (' + d.year_release + ')'));
+
+            const statusP = el('p', null, 'Статус: ');
+            const confirmed = d.status === 'Confirmed';
+            const statusSpan = el('span', null, confirmed ? 'Куплено' : 'В обробці');
+            statusSpan.style.color = confirmed ? 'green' : 'orange';
+            statusSpan.style.fontWeight = 'bold';
+            statusP.appendChild(statusSpan);
+            info.appendChild(statusP);
+
+            info.appendChild(el('p', null, 'Дата: ' + d.date_deal));
+            info.appendChild(el('p', 'price', money(d.price) + ' USD'));
+
+            card.appendChild(imageBox);
+            card.appendChild(info);
+            return card;
+        }
+
+        async function init() {
+            const res = await apiFetch(ROUTES.profile);
+            if (!res.ok) {
+                const box = document.getElementById('error');
+                box.textContent = '✗ Не вдалося завантажити кабінет (помилка ' + res.status + ')';
+                box.style.display = 'block';
+                return;
+            }
+            const data = await res.json();
+            const client = data.client;
+            const stats = data.stats;
+
+            document.getElementById('c-name').textContent = client.name_client;
+            document.getElementById('c-phone').textContent = client.phone_client;
+
+            const discount = Number(client.discount);
+            const discountBox = document.getElementById('c-discount');
+            if (discount > 0) {
+                discountBox.appendChild(el('span', 'discount-badge', discount + '%'));
+                document.getElementById('discount-note').style.display = 'block';
+            } else {
+                const none = el('span', null, 'Немає');
+                none.style.color = '#999';
+                discountBox.appendChild(none);
+            }
+
+            document.getElementById('s-total').textContent = stats.total_deals;
+            document.getElementById('s-confirmed').textContent = stats.confirmed_deals;
+            document.getElementById('s-sum').textContent = money(stats.sum_confirmed_deals);
+
+            const history = document.getElementById('history');
+            if (data.history.length === 0) {
+                document.getElementById('history-empty').style.display = 'block';
+            } else {
+                data.history.forEach(d => history.appendChild(buildDeal(d)));
+            }
+
+            document.getElementById('profile-body').style.display = 'block';
+        }
+        init();
+    </script>
 </body>
 </html>
