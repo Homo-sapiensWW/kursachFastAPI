@@ -9,7 +9,10 @@ const ROUTES = {
     profile: '/client/about_me',
     createMark: '/cars/add_mark',
     createModel: '/cars/add_model',
-    addCar: '/cars/add_car'
+    addCar: '/cars/add_car',
+    dealer: '/dealer',
+    dealerStats: '/dealer/dealer_stats',
+    allDeals: '/deals/all_deals'
 };
 // ==============================================
 
