@@ -116,6 +116,7 @@ class AutoCreate(BaseModel):
     transmission: Literal["Manual", "Automatic", "Robot", "CVT"]
     drive_type: Literal["FWD", "RWD", "AWD"] = "FWD"
     color: str | None = None
+    photo_path: str | None = None
     description: str | None = None
 
 
@@ -126,7 +127,7 @@ class AutoResponse(BaseModel):
     id_model: int
     vin: str = Field(min_length=17, max_length=17)
     price: Decimal = Field(gt=0)
-    year_release: int = Field(ge=1900, le=2025)
+    year_release: int = Field(ge=1900, le=2026)
     mileage: int = Field(ge=0)
     date_to_sale: date
     status: Literal["Available", "Reserved", "Sold"]
