@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <title>Панель керування - AutoMarket</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="../static/css/style.css">
     <style>
         .admin-container {
             max-width: 1000px;
@@ -81,20 +81,6 @@
             font-weight: bold;
             margin-top: 10px;
         }
-        .btn-confirm {
-            background-color: #4CAF50;
-            color: white;
-            padding: 12px 30px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background-color 0.3s;
-        }
-        .btn-confirm:hover {
-            background-color: #45a049;
-        }
         .no-deals {
             text-align: center;
             padding: 40px;
@@ -120,15 +106,7 @@
         <label class="menu-btn" for="menu-toggle">
             <span></span>
         </label>
-        <ul class="menubox">
-            <li><a class="menu-item" href="/">Головна</a></li>
-            <li><a class="menu-item" href="/add_car">Додати авто</a></li>
-            <li><a class="menu-item" href="/admin">Панель керування</a></li>
-            <li><a class="menu-item" href="/dealer_stats">Моя статистика</a></li>
-            <li><a class="menu-item" href="/all_deals">Всі договори</a></li>
-            <li><a class="menu-item" href="/logout">Вихід ({{ session.name }})</a></li>
-            <li><a class="menu-item" href="#">Контакти</a></li>
-        </ul>
+        <ul class="menubox" id="menu"></ul>
     </div>
 
     <div id="header">
@@ -142,54 +120,148 @@
             <div class="stats">
                 <div class="stat-card">
                     <h3>Нових заявок</h3>
-                    <div class="number">{{ pending_count }}</div>
+                    <div class="number" id="pending-count">0</div>
                 </div>
             </div>
         </div>
 
-        {% if success %}
-        <div class="success-message">
-            ✓ Покупку успішно підтверджено! Автомобіль знято з продажу.
-        </div>
-        {% endif %}
+        <div class="success-message" id="success" style="display: none;"></div>
+        <div class="error-message" id="error" style="display: none;"></div>
 
         <div class="deals-section">
             <h3>Необроблені заявки</h3>
-            
-            {% if deals %}
-                {% for deal in deals %}
-                <div class="deal-card">
-                    <div class="deal-info">
-                        <h4>{{ deal.namemark }} {{ deal.namemodel }} {{ deal.yearrelease }}</h4>
-                        <p><strong>Клієнт:</strong> {{ deal.nameclient }}</p>
-                        <p><strong>Телефон:</strong> {{ deal.phoneclient }}</p>
-                        {% if deal.email %}
-                        <p><strong>Email:</strong> {{ deal.email }}</p>
-                        {% endif %}
-                        <span class="date-badge">{{ deal.datedeal }}</span>
-                        <p class="price">{{ "{:,}".format(deal.soldprice|int).replace(',', ' ') }} USD</p>
-                    </div>
-                    <td>
-                        <a href="/confirm_deal/{{ deal.id_deal }}" class="btn-buy">✓ Підтвердити</a>
-                        <a href="/reject_deal/{{ deal.id_deal }}" 
-                        onclick="return confirm('Відхилити заявку? Автомобіль повернеться в продаж.')" 
-                        class="btn-back" 
-                        style="background: #f44336; color: white; margin-left: 10px; display: inline-block; text-decoration: none;">
-                            ✗ Відхилити
-                        </a>
-                    </td>
-                </div>
-                {% endfor %}
-            {% else %}
-                <div class="no-deals">
-                    ℹ️ Немає необроблених заявок
-                </div>
-            {% endif %}
+            <div id="deals"></div>
+            <div class="no-deals" id="no-deals" style="display: none;">ℹ️ Немає необроблених заявок</div>
         </div>
 
         <div style="text-align: center; margin-top: 30px;">
-            <a href="/" class="btn-back" style="display: inline-block;">Повернутися на головну</a>
+            <a href="index.html" class="btn-back" style="display: inline-block;">Повернутися на головну</a>
         </div>
     </div>
+
+    <script src="../static/js/api.js"></script>
+    <script>
+        renderMenu();
+
+        // Тільки дилер має доступ до панелі
+        if (getRole() !== 'dealer') {
+            location.href = 'login.html';
+        }
+
+        const dealsBase = ROUTES.dealer.replace(/\/$/, '');
+        const successBox = document.getElementById('success');
+        const errorBox = document.getElementById('error');
+        let busy = false;   // щоб не відправити дію двічі
+
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+        }
+
+        function money(n) {
+            return Number(n).toLocaleString('uk-UA', { maximumFractionDigits: 2 });
+        }
+
+        function showSuccess(text) {
+            errorBox.style.display = 'none';
+            successBox.textContent = '✓ ' + text;
+            successBox.style.display = 'block';
+        }
+
+        function showError(text) {
+            successBox.style.display = 'none';
+            errorBox.textContent = '✗ ' + text;
+            errorBox.style.display = 'block';
+        }
+
+        function buildDeal(d) {
+            const card = el('div', 'deal-card');
+
+            const info = el('div', 'deal-info');
+            info.appendChild(el('h4', null, d.mark_name + ' ' + d.model_name + ' ' + d.year_release));
+
+            const addLine = (label, value) => {
+                const p = el('p');
+                p.appendChild(el('strong', null, label + ' '));
+                p.appendChild(document.createTextNode(value));
+                info.appendChild(p);
+            };
+            addLine('Клієнт:', d.client_name);
+            addLine('Телефон:', d.client_phone);
+            if (d.client_email) addLine('Email:', d.client_email);
+
+            info.appendChild(el('span', 'date-badge', d.date_deal));
+            info.appendChild(el('p', 'price', money(d.sold_price) + ' USD'));
+
+            const actions = el('div');
+            const confirmBtn = el('a', 'btn-buy', '✓ Підтвердити');
+            confirmBtn.href = '#';
+            confirmBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                act(d.id_deal, 'confirm', 'Покупку успішно підтверджено! Автомобіль знято з продажу.');
+            });
+
+            const rejectBtn = el('a', 'btn-back', '✗ Відхилити');
+            rejectBtn.href = '#';
+            rejectBtn.style.cssText = 'background: #f44336; color: white; margin-left: 10px; display: inline-block; text-decoration: none;';
+            rejectBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (confirm('Відхилити заявку? Автомобіль повернеться в продаж.')) {
+                    act(d.id_deal, 'reject', 'Заявку відхилено. Автомобіль повернувся в продаж.');
+                }
+            });
+
+            actions.appendChild(confirmBtn);
+            actions.appendChild(rejectBtn);
+            card.appendChild(info);
+            card.appendChild(actions);
+            return card;
+        }
+
+        async function loadDeals() {
+            const res = await apiFetch(dealsBase + '/pending');
+            if (!res.ok) {
+                showError('Не вдалося завантажити заявки (помилка ' + res.status + ')');
+                return;
+            }
+            const deals = await res.json();
+
+            const box = document.getElementById('deals');
+            box.innerHTML = '';
+            deals.forEach(d => box.appendChild(buildDeal(d)));
+            document.getElementById('pending-count').textContent = deals.length;
+            document.getElementById('no-deals').style.display = deals.length === 0 ? 'block' : 'none';
+        }
+
+        // action: 'confirm' або 'reject'
+        async function act(dealId, action, successText) {
+            if (busy) return;
+            busy = true;
+            try {
+                const res = await apiFetch(dealsBase + '/' + dealId + '/' + action, { method: 'PATCH' });
+                if (res.ok) {
+                    showSuccess(successText);
+                } else if (res.status === 409) {
+                    showError('Цю заявку вже оброблено');
+                } else if (res.status === 404) {
+                    showError('Заявку не знайдено');
+                } else if (res.status === 403) {
+                    showError('Недостатньо прав');
+                } else {
+                    showError('Помилка сервера (' + res.status + ')');
+                }
+                await loadDeals();   // оновити список після дії
+            } catch (err) {
+                console.error(err);
+                showError('Не вдалося зв\'язатися із сервером');
+            } finally {
+                busy = false;
+            }
+        }
+
+        loadDeals();
+    </script>
 </body>
 </html>
