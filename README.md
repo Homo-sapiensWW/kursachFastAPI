@@ -1,0 +1,99 @@
+https://github.com/Homo-sapiensWW/kursachFastAPI
+# AutoMarket: car dealership REST API
+
+A car dealership backend built with **FastAPI**, **async SQLAlchemy 2.0** and **PostgreSQL**.
+Clients browse the catalog and place purchase requests; dealers manage the cars and confirm or reject requests.
+A small static HTML/JS frontend talks to the API.
+
+This is a rewrite of my Flask university coursework (single file, SQLite) into a structured, async API with JWT authentication and role-based access.
+
+<!-- TODO: add 2-3 screenshots here (catalog, dealer panel, Swagger UI) -->
+<img width="1589" height="838" alt="image" src="https://github.com/user-attachments/assets/f7284bb2-5317-4a1a-ade5-b2064871d847" />
+<img width="1540" height="729" alt="image" src="https://github.com/user-attachments/assets/b8f254c4-0a8a-4b5c-a613-ab94cc5b2a73" />
+<img width="1723" height="880" alt="image" src="https://github.com/user-attachments/assets/3009e40c-6d69-4ae7-a271-02be92f76742" />
+
+## Features
+
+**Clients**
+- Registration and login (phone + password)
+- Catalog of available cars with filtering by make
+- Purchase request with the price calculated with the client's discount
+- Personal account: profile data, statistics, request history
+
+**Dealers**
+- Add makes, models and cars (with a photo)
+- List of pending requests: confirm or reject
+- Personal statistics and a list of all deals with filters (status, dealer, dates)
+
+**Business rules**
+- Creating a request reserves the car immediately (it disappears from the catalog)
+- Confirming a request marks the car as sold; rejecting deletes the deal and makes the car available again
+- A client gets a 7% discount automatically after 2 confirmed purchases
+- Role (dealer or client) is determined at login and stored in the JWT
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Language | Python |
+| Web framework | FastAPI |
+| Database | PostgreSQL (Neon), async SQLAlchemy 2.0 (`Mapped` / `mapped_column`) |
+| Validation | Pydantic v2 |
+| Auth | JWT (PyJWT), passlib + bcrypt, role-based dependencies |
+| Frontend | Static HTML + vanilla JS (`fetch`), no framework |
+
+## Project structure
+
+```
+app/          models, schemas, database setup, auth helpers
+routers/      API routers (auth, cars, deals, dealer)
+frontend/     static pages and JS client
+main.py       application entry point, CORS
+```
+
+## API overview
+
+Interactive documentation is available at `/docs` (Swagger UI) when the server is running.
+
+| Method | Path | Access | Description |
+|---|---|---|---|
+| POST | `/auth/login` | public | Log in, returns a JWT |
+| POST | `/auth/register/client` | public | Register a client |
+| GET | `/client/about_me` | client | Profile, statistics, history |
+| GET | `/cars` | any | Available cars (`mark_id`, `skip`, `limit`) |
+| GET | `/cars/marks`, `/cars/models` | any | Reference data |
+| GET | `/cars/{car_id}` | logged in | Car details |
+| POST | `/cars/add_car` | dealer | Add a car |
+| POST | `/cars/{car_id}/buy_car` | client | Create a purchase request |
+| GET | `/dealer/pending` | dealer | Pending requests |
+| PATCH | `/dealer/{id}/confirm`, `/dealer/{id}/reject` | dealer | Process a request |
+| GET | `/dealer/dealer_stats` | dealer | Dealer statistics |
+| GET | `/deals/all_deals` | dealer | All deals with filters |
+
+## Getting started
+
+1. Clone the repository and create a virtual environment:
+   ```bash
+   git clone <repo-url>
+   cd <repo-folder>
+   python -m venv venv
+   venv\Scripts\activate        # Windows
+   # source venv/bin/activate   # Linux / macOS
+   ```
+   > Note: `bcrypt<4.0.0` is required with the current passlib version.
+
+2. Create a `.env` file in the project root:
+   ```
+   DB_LINK=postgresql+asyncpg://user:password@host/dbname
+   SECRET_KEY=<a long random string>
+   ```
+
+3. Start the server:
+   ```bash
+   uvicorn main:app --reload
+   ```
+   The tables are created on startup.
+
+
+5. Open `frontend/templates/login.html` through a static server and make sure its origin is listed in the CORS settings in `main.py`.
+
