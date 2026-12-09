@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Оцінка ціни - AutoMarket</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <!-- Бургер-меню -->
+    <div id="navigation">
+        <input id="menu-toggle" type="checkbox" />
+        <label class="menu-btn" for="menu-toggle">
+            <span></span>
+        </label>
+        <ul class="menubox" id="menu"></ul>
+    </div>
+
+    <div id="header">
+        <h1>AutoMarket</h1>
+        <p>Панель керування</p>
+    </div>
+
+    <div class="form-container" style="max-width: 700px;">
+        <h2>Оцінка ціни автомобіля</h2>
+
+        <div class="error-message" id="error" style="display: none;"></div>
+
+        <form id="estimate-form">
+
+            <!-- Марка і модель -->
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 2px solid #e0e0e0;">
+                <div class="form-group">
+                    <label>Марка *</label>
+                    <input type="text" id="mark-input" list="marks-list" autocomplete="off"
+                           placeholder="Почніть вводити (Toyota, BMW, Volkswagen...)">
+                    <datalist id="marks-list"></datalist>
+                    <div id="mark-note" style="margin-top: 8px; font-weight: bold; font-size: 14px;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Модель *</label>
+                    <select id="model-select" disabled></select>
+                </div>
+            </div>
+
+            <!-- Рік та пробіг -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Рік випуску *</label>
+                    <input type="number" name="year" min="2005" max="2025" placeholder="2018" required>
+                </div>
+                <div class="form-group">
+                    <label>Пробіг (км) *</label>
+                    <input type="number" name="mileage" min="0" placeholder="80000" required>
+                </div>
+            </div>
+
+            <!-- Двигун та об'єм -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Тип двигуна *</label>
+                    <select name="engine_type" required>
+                        <option value="">Оберіть тип</option>
+                        <option value="Petrol">Бензин</option>
+                        <option value="Diesel">Дизель</option>
+                        <option value="Hybrid">Гібрид</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Об'єм двигуна (L) *</label>
+                    <input type="number" name="engine_capacity" step="0.1" min="0.1" placeholder="2.0" required>
+                </div>
+            </div>
+
+            <!-- Коробка та привід -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Коробка передач *</label>
+                    <select name="transmission" required>
+                        <option value="">Оберіть тип</option>
+                        <option value="Manual">Механіка</option>
+                        <option value="Automatic">Автомат</option>
+                        <option value="Robot">Робот</option>
+                        <option value="CVT">CVT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Привід *</label>
+                    <select name="drive_type" required>
+                        <option value="">Оберіть тип</option>
+                        <option value="FWD">Передній</option>
+                        <option value="RWD">Задній</option>
+                        <option value="AWD">Повний</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn-submit">Оцінити ціну</button>
+            <a href="index.html" class="btn-back" style="display: inline-block; margin-top: 15px; width: 100%; text-align: center;">Назад</a>
+        </form>
+
+        <!-- Результат -->
+        <div id="result" style="display: none; margin-top: 25px; padding: 20px; background: #fff3e0; border: 2px solid #ffb74d; border-radius: 8px; text-align: center;">
+            <div style="color: #666; font-size: 14px;">Орієнтовна ціна</div>
+            <div id="result-price" style="font-size: 32px; font-weight: bold; color: #ff6600; margin: 8px 0;"></div>
+            <div id="result-warning" style="color: #ff6600; font-size: 13px; margin-bottom: 8px; display: none;"></div>
+            <small id="result-note" style="color: #777;"></small>
+        </div>
+    </div>
+
+    <script src="../static/js/api.js"></script>
+    <script>
+        renderMenu();
+
+        // Оцінювати ціну може тільки дилер
+        if (getRole() !== 'dealer') {
+            location.href = 'login.html';
+        }
+
+        const form = document.getElementById('estimate-form');
+        const markInput = document.getElementById('mark-input');
+        const modelSelect = document.getElementById('model-select');
+        const errorBox = document.getElementById('error');
+        const resultBox = document.getElementById('result');
+        const JSON_HEADERS = { 'Content-Type': 'application/json' };
+
+        // Найбільший об'єм двигуна, який був у навчальних даних моделі
+        const MAX_TRAINED_CAPACITY = 3.0;
+
+        let marks = [];
+        let models = [];
+
+        const markIdOf = m => m.mark_id ?? m.id_mark;        // на випадок різних назв поля
+        const modelMarkIdOf = m => m.id_mark ?? m.mark_id;
+
+        function findMark(name) {
+            const n = name.trim().toLowerCase();
+            return marks.find(m => m.name_mark.toLowerCase() === n);
+        }
+
+        function showError(text) {
+            errorBox.textContent = '✗ ' + text;
+            errorBox.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // Достаємо текст помилки з відповіді сервера (detail), якщо це рядок
+        async function errorText(res, fallback) {
+            try {
+                const data = await res.json();
+                if (typeof data.detail === 'string') return data.detail;
+            } catch (e) { /* відповідь не JSON */ }
+            return fallback + ' (помилка ' + res.status + ')';
+        }
+
+        async function loadData() {
+            const [markRes, modelRes] = await Promise.all([apiFetch(ROUTES.marks), apiFetch(ROUTES.models)]);
+            if (!markRes.ok || !modelRes.ok) {
+                showError('Не вдалося завантажити марки та моделі');
+                return;
+            }
+            marks = await markRes.json();
+            models = await modelRes.json();
+
+            const list = document.getElementById('marks-list');
+            list.innerHTML = '';
+            marks.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m.name_mark;
+                list.appendChild(opt);
+            });
+            refreshModels();
+        }
+
+        // Оновлює список моделей залежно від введеної марки
+        function refreshModels() {
+            const name = markInput.value.trim();
+            const mark = findMark(name);
+            const note = document.getElementById('mark-note');
+
+            modelSelect.innerHTML = '';
+            const placeholder = document.createElement('option');
+            placeholder.value = '';
+            placeholder.textContent = '-- Оберіть модель --';
+            modelSelect.appendChild(placeholder);
+
+            if (!name) {
+                note.textContent = '';
+                modelSelect.disabled = true;
+                return;
+            }
+            if (!mark) {
+                note.textContent = '⚠️ Такої марки немає в базі';
+                note.style.color = '#ff6600';
+                modelSelect.disabled = true;
+                return;
+            }
+
+            const markModels = models.filter(m => modelMarkIdOf(m) === markIdOf(mark));
+            if (markModels.length === 0) {
+                note.textContent = '⚠️ У цієї марки ще немає моделей';
+                note.style.color = '#ff6600';
+                modelSelect.disabled = true;
+                return;
+            }
+
+            note.textContent = '✅ Марка обрана: ' + mark.name_mark;
+            note.style.color = '#2e7d32';
+            markModels.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m.id_model;
+                opt.textContent = m.name_model;
+                modelSelect.appendChild(opt);
+            });
+            modelSelect.disabled = false;
+        }
+
+        markInput.addEventListener('input', refreshModels);
+
+        // Якщо змінили будь-яке поле, старий результат більше не актуальний
+        form.addEventListener('input', () => { resultBox.style.display = 'none'; });
+
+        // Ті самі межі, що й у схемі PriceEstimateIn на бекенді
+        function validate() {
+            const errors = [];
+            if (!modelSelect.value) errors.push('Модель (оберіть зі списку)');
+            const year = Number(form.year.value);
+            if (!(year >= 2005 && year <= 2025)) errors.push('Рік (2005–2025)');
+            if (form.mileage.value === '' || !(Number(form.mileage.value) >= 0)) errors.push('Пробіг');
+            const cap = Number(form.engine_capacity.value);
+            if (!(cap > 0 && cap <= 10)) errors.push('Об\'єм двигуна');
+            return errors;
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorBox.style.display = 'none';
+            resultBox.style.display = 'none';
+
+            const errors = validate();
+            if (errors.length > 0) {
+                showError('Перевірте поля: ' + errors.join(', '));
+                return;
+            }
+
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;   // захист від подвійного натискання
+
+            try {
+                const payload = {
+                    id_model: Number(modelSelect.value),
+                    year_release: Number(form.year.value),
+                    mileage: Number(form.mileage.value),
+                    engine_type: form.engine_type.value,
+                    engine_capacity: Number(form.engine_capacity.value),
+                    transmission: form.transmission.value,
+                    drive_type: form.drive_type.value
+                };
+
+                const res = await apiFetch(ROUTES.estimatePrice, {
+                    method: 'POST', headers: JSON_HEADERS, body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    const price = Math.round(data.estimated_price);
+                    document.getElementById('result-price').textContent =
+                        '≈ ' + price.toLocaleString('uk-UA') + ' $';
+                    document.getElementById('result-note').textContent = data.note || '';
+
+                    // М'яке попередження: такого об'єму модель не бачила
+                    const warn = document.getElementById('result-warning');
+                    if (payload.engine_capacity > MAX_TRAINED_CAPACITY) {
+                        warn.textContent = '⚠️ Модель навчена на об\'ємах до ' + MAX_TRAINED_CAPACITY +
+                            ' л, для цього значення оцінка менш надійна';
+                        warn.style.display = 'block';
+                    } else {
+                        warn.style.display = 'none';
+                    }
+                    resultBox.style.display = 'block';
+                } else if (res.status === 404) {
+                    showError('Модель не знайдено в базі');
+                } else if (res.status === 403) {
+                    showError('Оцінювати ціну можуть тільки дилери');
+                } else if (res.status === 422) {
+                    showError('Перевірте правильність введених даних');
+                } else {
+                    showError(await errorText(res, 'Не вдалося оцінити ціну'));
+                }
+            } catch (err) {
+                console.error(err);
+                showError('Не вдалося зв\'язатися із сервером');
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        loadData();
+    </script>
+</body>
+</html>

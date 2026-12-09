@@ -10,9 +10,10 @@ const ROUTES = {
     createMark: '/cars/add_mark',
     createModel: '/cars/add_model',
     addCar: '/cars/add_car',
-    dealer: '/dealer',
+    dealer: '/dealer',                    // /pending, /{id}/confirm, /{id}/reject
     dealerStats: '/dealer/dealer_stats',
-    allDeals: '/deals/all_deals'
+    allDeals: '/deals/all_deals',
+    estimatePrice: '/ml/estimate_price'
 };
 // ==============================================
 
@@ -55,7 +56,12 @@ async function apiFetch(path, options = {}) {
     return res;
 }
 
-// Рисует бургер-меню в зависимости от роли
+// Адрес фото из БД: принимает и 'toyota.jpg', и 'image/toyota.jpg'
+function photoUrl(path) {
+    return '../static/image/' + String(path).replace(/^\/?(static\/)?image\//, '');
+}
+
+// Рисует меню в зависимости от роли
 function renderMenu() {
     const ul = document.getElementById('menu');
     if (!ul) return;
@@ -63,7 +69,7 @@ function renderMenu() {
     const items = [['index.html', 'Головна']];
     if (role === 'dealer') {
         items.push(['add_car.html', 'Додати авто'], ['admin.html', 'Панель керування'],
-                   ['dealer_stats.html', 'Моя статистика'], ['all_deals.html', 'Всі договори']);
+                   ['dealer_stats.html', 'Моя статистика'], ['all_deals.html', 'Всі договори'], ['estimate_price.html', 'Оцінка ціни']);
     } else if (role === 'client') {
         items.push(['profile.html', 'Мій кабінет']);
     } else {
@@ -79,6 +85,7 @@ function renderMenu() {
         a.className = 'menu-item';
         a.href = href;
         a.textContent = text;
+        if (href !== '#' && location.pathname.endsWith('/' + href)) a.setAttribute('aria-current', 'page');
         if (onClick) a.addEventListener('click', (e) => { e.preventDefault(); onClick(); });
         li.appendChild(a);
         ul.appendChild(li);
