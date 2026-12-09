@@ -200,4 +200,23 @@ class AllDealsOut(BaseModel):
     dealer_name: str | None
     date_sale: date | None
     deal_status:Literal["Processing", "Confirmed"]
+
+class PriceEstimateIn(BaseModel):
+    id_model: int
+
+    year_release: int = Field(ge=2005, le=2025)
+    mileage: int = Field(ge=0)
+
+    engine_type: Literal["Petrol", "Diesel", "Hybrid"]
+
+    engine_capacity: float = Field(gt=0, le=10)
+
+    transmission: Literal["Manual", "Automatic", "Robot", "CVT"]
+    drive_type: Literal["FWD", "RWD", "AWD"] = "FWD"
+
+
+class PriceEstimateOut(BaseModel):
+    estimated_price: float
+
+    note: str = "Демо-оценка по синтетическим данным, не реальная рыночная цена"
 AutoResponse.model_rebuild()
