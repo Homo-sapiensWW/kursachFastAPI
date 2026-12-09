@@ -2,14 +2,11 @@ from fastapi import APIRouter, HTTPException
 from fastapi.params import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
-
 from app.database import get_db
-from datetime import date
-from app.models import Autos, Models, Dealers, Clients, Deals
-from app.schemas import DealResponse, PendingDealOut, ClientResponse, ProfileOut, ClientStatistic, ClientHistory
-from routers.autos_router import require_dealer, require_client
+from app.models import Autos, Models,Clients, Deals
+from app.schemas import ClientResponse, ProfileOut, ClientStatistic, ClientHistory
+from routers.autos_router import require_client
 from sqlalchemy import func
-import decimal
 from sqlalchemy.orm import selectinload
 
 router = APIRouter(prefix='/client', tags=['/Client'], dependencies=[Depends(require_client)])

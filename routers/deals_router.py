@@ -1,17 +1,14 @@
-from dotenv.variables import Literal
-from fastapi import APIRouter, HTTPException
+
+from fastapi import APIRouter
 from fastapi.params import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, update, delete
-from app.auth import get_current_user
+from sqlalchemy import select
 from app.database import get_db
 from datetime import date
 from typing import Literal
-from app.models import Autos, Models, Dealers, Clients, Deals
-from app.schemas import AutoResponse, AutoCreate, DealerResponse, DealResponse, PendingDealOut, AllDealsOut
+from app.models import Autos, Models, Deals
+from app.schemas import AllDealsOut
 from routers.autos_router import require_dealer
-from sqlalchemy import func
-import decimal
 from sqlalchemy.orm import selectinload
 
 router = APIRouter(prefix='/deals', tags=['/Deals'], dependencies=[Depends(require_dealer)])

@@ -1,91 +1,75 @@
 <!DOCTYPE html>
-<html>
+<html lang="uk">
 <head>
     <meta charset="utf-8">
-    <title>Купити автомобіль - AutoMarket</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Купівля · AutoMarket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../static/css/style.css">
 </head>
 <body>
-    <!-- Бургер-меню -->
-    <div id="navigation">
-        <input id="menu-toggle" type="checkbox" />
-        <label class="menu-btn" for="menu-toggle">
-            <span></span>
-        </label>
+    <header id="navigation">
+        <a class="brand" href="index.html">AutoMarket</a>
+        <input id="menu-toggle" type="checkbox" aria-label="Меню">
+        <label class="menu-btn" for="menu-toggle"><span></span></label>
         <ul class="menubox" id="menu"></ul>
-    </div>
+    </header>
 
-    <div id="header">
-        <h1>AutoMarket</h1>
-        <p>Оформлення покупки</p>
-    </div>
+    <main class="form-container">
+        <h1 class="page-title">Купити автомобіль</h1>
+        <div style="height: 28px;"></div>
 
-    <div class="form-container">
-        <h2>Купити автомобіль</h2>
-
-        <!-- Помилка завантаження (машину не знайдено і т.п.) -->
         <div id="load-error" style="display: none;">
             <div class="error-message" id="load-error-text"></div>
-            <a href="index.html" class="btn-back" style="display: block; text-align: center; margin-top: 20px;">Повернутися на головну</a>
+            <a href="index.html" class="btn-back">Повернутися на головну</a>
         </div>
 
-        <!-- Успіх -->
         <div id="success" style="display: none;">
             <div class="success-message">
-                ✓ Ваша заявка успішно відправлена! Наш менеджер зв'яжеться з вами найближчим часом.
+                Заявку надіслано. Менеджер зв'яжеться з вами найближчим часом.
             </div>
-            <a href="index.html" class="btn-back" style="display: block; text-align: center; margin-top: 20px;">Повернутися на головну</a>
-            <a href="profile.html" class="btn-buy" style="display: block; text-align: center; margin-top: 10px; text-decoration: none;">Мій кабінет</a>
+            <a href="profile.html" class="btn-buy">Мій кабінет</a>
+            <a href="index.html" class="btn-back" style="margin-left: 8px;">На головну</a>
         </div>
 
-        <!-- Основний вміст -->
         <div id="content" style="display: none;">
-            <!-- Превью автомобіля -->
-            <div style="background: #f9f9f9; padding: 20px; border-radius: 5px; margin-bottom: 25px; border-left: 4px solid #ff6600;">
-                <h3 id="car-title" style="color: #ff6600; margin: 0 0 15px 0;"></h3>
-                <p id="car-mileage" style="color: #666; margin: 5px 0;"></p>
-                <p id="car-engine" style="color: #666; margin: 5px 0;"></p>
-                <p id="car-transmission" style="color: #666; margin: 5px 0;"></p>
-
-                <p id="old-price" style="color: #999; text-decoration: line-through; margin-top: 10px; display: none;"></p>
-                <p id="discount-text" style="color: #4CAF50; font-weight: bold; margin: 5px 0; display: none;"></p>
-                <p id="final-price" style="font-size: 22px; color: #ff6600; font-weight: bold; margin-top: 10px;"></p>
-            </div>
-
-            <!-- Інформаційне повідомлення -->
-            <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 20px; color: #1976d2;">
-                ℹ️ Заповніть форму і наш менеджер зв'яжеться з вами для підтвердження покупки
+            <div class="summary">
+                <h2 id="car-title"></h2>
+                <p id="car-mileage"></p>
+                <p id="car-engine"></p>
+                <p id="car-transmission"></p>
+                <p class="old-price" id="old-price" style="display: none;"></p>
+                <p class="discount-text" id="discount-text" style="display: none;"></p>
+                <p class="price-final" id="final-price"></p>
             </div>
 
             <div class="error-message" id="error" style="display: none;"></div>
 
-            <!-- Форма -->
             <form id="buy-form">
                 <div class="form-group">
-                    <label>Ваше ім'я</label>
-                    <input type="text" id="f-name" readonly style="background-color: #f0f0f0; color: #555;">
+                    <label>Ім'я</label>
+                    <input type="text" id="f-name" readonly>
                 </div>
-
                 <div class="form-group">
                     <label>Телефон</label>
-                    <input type="tel" id="f-phone" readonly style="background-color: #f0f0f0; color: #555;">
+                    <input type="tel" id="f-phone" readonly>
                 </div>
-
                 <div class="form-group">
                     <label>Email</label>
-                    <input type="email" id="f-email" readonly style="background-color: #f0f0f0; color: #555;">
+                    <input type="email" id="f-email" readonly>
                 </div>
-
                 <div class="form-group">
                     <label>Адреса доставки</label>
                     <input type="text" id="f-address" placeholder="м. Харків, вул. Сумська, 10">
+                    <span class="hint">Менеджер зв'яжеться з вами, щоб підтвердити покупку.</span>
                 </div>
-
                 <button type="submit" class="btn-submit" id="submit-btn">Підтвердити замовлення</button>
-                <a href="index.html" class="btn-back" style="display: block; text-align: center; margin-top: 15px;">Скасувати</a>
+                <a href="index.html" class="btn-back">Скасувати</a>
             </form>
         </div>
-    </div>
+    </main>
 
     <script src="../static/js/api.js"></script>
     <script>
@@ -96,6 +80,8 @@
             location.href = 'login.html';
         }
 
+        const ENGINE = { Petrol: 'бензин', Diesel: 'дизель', Hybrid: 'гібрид', Electric: 'електро' };
+        const TRANSMISSION = { Manual: 'механіка', Automatic: 'автомат', Robot: 'робот', CVT: 'CVT' };
         const carId = new URLSearchParams(location.search).get('id');
         const carsBase = ROUTES.cars.replace(/\/$/, '');
 
@@ -104,7 +90,7 @@
         }
 
         function showLoadError(text) {
-            document.getElementById('load-error-text').textContent = '✗ ' + text;
+            document.getElementById('load-error-text').textContent = text;
             document.getElementById('load-error').style.display = 'block';
         }
 
@@ -146,8 +132,8 @@
 
             document.getElementById('car-title').textContent = title;
             document.getElementById('car-mileage').textContent = 'Пробіг: ' + formatNumber(car.mileage) + ' км';
-            document.getElementById('car-engine').textContent = 'Двигун: ' + car.engine_capacity + ' L ' + car.engine_type;
-            document.getElementById('car-transmission').textContent = 'Коробка: ' + car.transmission;
+            document.getElementById('car-engine').textContent = 'Двигун: ' + Number(car.engine_capacity).toFixed(1) + ' л, ' + (ENGINE[car.engine_type] || car.engine_type);
+            document.getElementById('car-transmission').textContent = 'Коробка: ' + (TRANSMISSION[car.transmission] || car.transmission);
 
             // Цена и скидка (только для показа, итоговую цену считает сервер)
             const price = Number(car.price);
@@ -155,7 +141,7 @@
             if (discount > 0) {
                 document.getElementById('old-price').textContent = 'Звичайна ціна: ' + formatNumber(price) + ' USD';
                 document.getElementById('old-price').style.display = 'block';
-                document.getElementById('discount-text').textContent = '🎉 Ваша знижка: ' + discount + '%';
+                document.getElementById('discount-text').textContent = 'Ваша знижка: ' + discount + '%';
                 document.getElementById('discount-text').style.display = 'block';
                 document.getElementById('final-price').textContent = formatNumber(price * (1 - discount / 100)) + ' USD';
             } else {
@@ -173,7 +159,7 @@
 
         const errorBox = document.getElementById('error');
         function showError(text) {
-            errorBox.textContent = '✗ Помилка: ' + text;
+            errorBox.textContent = 'Помилка: ' + text;
             errorBox.style.display = 'block';
         }
 

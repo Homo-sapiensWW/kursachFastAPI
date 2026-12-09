@@ -1,126 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="uk">
 <head>
     <meta charset="utf-8">
-    <title>Мій кабінет - AutoMarket</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мій кабінет · AutoMarket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../static/css/style.css">
-    <style>
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-
-        .stat-card h4 {
-            margin: 0 0 10px 0;
-            color: #666;
-            font-size: 14px;
-            font-weight: normal;
-        }
-
-        .stat-card .number {
-            font-size: 36px;
-            font-weight: bold;
-            color: #ff6600;
-        }
-
-        .discount-badge {
-            background: linear-gradient(135deg, #4CAF50, #45a049);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-        }
-    </style>
 </head>
 <body>
-    <!-- Бургер-меню -->
-    <div id="navigation">
-        <input id="menu-toggle" type="checkbox" />
-        <label class="menu-btn" for="menu-toggle">
-            <span></span>
-        </label>
+    <header id="navigation">
+        <a class="brand" href="index.html">AutoMarket</a>
+        <input id="menu-toggle" type="checkbox" aria-label="Меню">
+        <label class="menu-btn" for="menu-toggle"><span></span></label>
         <ul class="menubox" id="menu"></ul>
-    </div>
+    </header>
 
-    <div id="header">
-        <h1>AutoMarket</h1>
-        <p>Особистий кабінет</p>
-    </div>
-
-    <div id="content" style="max-width: 1000px; margin: 0 auto; padding: 20px;">
+    <main class="wrap narrow">
+        <div class="page-head">
+            <h1 class="page-title">Мій кабінет</h1>
+        </div>
 
         <div class="error-message" id="error" style="display: none;"></div>
 
         <div id="profile-body" style="display: none;">
-            <!-- Карточка с данными клиента -->
-            <div style="background: white; padding: 25px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-                <h3 style="margin: 0 0 15px 0; color: #ff6600; border-bottom: 2px solid #ff6600; padding-bottom: 10px;">
-                    👤 Мої дані
-                </h3>
-                <p style="margin: 10px 0; color: #666;"><strong>Ім'я:</strong> <span id="c-name"></span></p>
-                <p style="margin: 10px 0; color: #666;"><strong>Телефон:</strong> <span id="c-phone"></span></p>
-                <p style="margin: 10px 0; color: #666;">
-                    <strong>Знижка:</strong>
-                    <span id="c-discount"></span>
-                </p>
-                <p id="discount-note" style="margin: 10px 0; font-size: 12px; color: #4CAF50; display: none;">
-                    ✨ Ви отримали знижку після 2 покупок!
-                </p>
+            <div>
+                <div class="kv"><span>Ім'я</span><span id="c-name"></span></div>
+                <div class="kv"><span>Телефон</span><span id="c-phone"></span></div>
+                <div class="kv"><span>Знижка</span><span id="c-discount"></span></div>
+                <p id="discount-note" style="display: none;">Знижка діє після двох підтверджених покупок.</p>
             </div>
 
-            <!-- Статистика покупок -->
-            <div class="stats-grid">
-                <div class="stat-card">
+            <div class="stats-row" style="margin-top: 40px;">
+                <div class="stat">
                     <h4>Всього покупок</h4>
                     <div class="number" id="s-total"></div>
                 </div>
-
-                <div class="stat-card">
+                <div class="stat">
                     <h4>Підтверджених</h4>
-                    <div class="number" style="color: #4CAF50;" id="s-confirmed"></div>
+                    <div class="number" id="s-confirmed"></div>
                 </div>
-
-                <div class="stat-card">
+                <div class="stat">
                     <h4>Загальна сума</h4>
-                    <div class="number" style="font-size: 24px;">
-                        <span id="s-sum"></span>
-                        <span style="font-size: 14px; color: #999;">USD</span>
-                    </div>
+                    <div class="number"><span id="s-sum"></span> <span class="unit">USD</span></div>
                 </div>
             </div>
 
-            <!-- История заказов -->
-            <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-                <h3 style="margin: 0 0 20px 0; color: #ff6600; border-bottom: 2px solid #ff6600; padding-bottom: 10px;">
-                    📋 Історія замовлень
-                </h3>
-
-                <div id="history"></div>
-
-                <div id="history-empty" style="display: none; text-align: center; padding: 40px; color: #999;">
-                    <p style="font-size: 18px;">📭</p>
-                    <p>Ви ще нічого не замовляли</p>
-                    <a href="index.html" class="btn-buy" style="display: inline-block; margin-top: 15px; text-decoration: none;">
-                        Переглянути каталог
-                    </a>
-                </div>
-            </div>
-
-            <div style="text-align: center; margin-top: 30px;">
-                <a href="index.html" class="btn-back" style="display: inline-block;">Повернутися до каталогу</a>
+            <h2 class="section-title">Історія замовлень</h2>
+            <div id="history"></div>
+            <div id="history-empty" class="empty-note" style="display: none;">
+                <p>Ви ще нічого не замовляли</p>
+                <a href="index.html" class="btn-buy">Переглянути каталог</a>
             </div>
         </div>
-    </div>
+    </main>
 
     <script src="../static/js/api.js"></script>
     <script>
@@ -149,7 +83,8 @@
             const imageBox = el('div', 'car-image');
             if (d.photo_path) {
                 const img = document.createElement('img');
-                img.src = '../static/' + d.photo_path;
+                img.src = photoUrl(d.photo_path);
+                img.loading = 'lazy';
                 img.alt = 'Фото авто';
                 imageBox.appendChild(img);
             } else {
@@ -162,8 +97,7 @@
             const statusP = el('p', null, 'Статус: ');
             const confirmed = d.status === 'Confirmed';
             const statusSpan = el('span', null, confirmed ? 'Куплено' : 'В обробці');
-            statusSpan.style.color = confirmed ? 'green' : 'orange';
-            statusSpan.style.fontWeight = 'bold';
+            statusSpan.className = 'status-badge ' + (confirmed ? 'status-confirmed' : 'status-processing');
             statusP.appendChild(statusSpan);
             info.appendChild(statusP);
 
@@ -179,7 +113,7 @@
             const res = await apiFetch(ROUTES.profile);
             if (!res.ok) {
                 const box = document.getElementById('error');
-                box.textContent = '✗ Не вдалося завантажити кабінет (помилка ' + res.status + ')';
+                box.textContent = 'Не вдалося завантажити кабінет (помилка ' + res.status + ')';
                 box.style.display = 'block';
                 return;
             }
@@ -197,7 +131,7 @@
                 document.getElementById('discount-note').style.display = 'block';
             } else {
                 const none = el('span', null, 'Немає');
-                none.style.color = '#999';
+                none.className = 'muted';
                 discountBox.appendChild(none);
             }
 

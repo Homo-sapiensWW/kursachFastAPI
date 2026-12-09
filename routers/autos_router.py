@@ -7,7 +7,7 @@ from datetime import date
 from app.auth import get_current_user
 from app.database import get_db
 from app.models import Autos, Models, Dealers, Clients, Deals, Marks, AutoPhotos
-from app.schemas import AutoResponse, AutoCreate, DealerResponse, MarkResponse, ModelResponse, MarkCreate, ModelCreate, \
+from app.schemas import AutoResponse, AutoCreate, MarkResponse, ModelResponse, MarkCreate, ModelCreate, \
     DealResponse
 
 router = APIRouter(prefix='/cars', tags=['Cars'])
@@ -120,3 +120,4 @@ async def by_car(car_id: int, client: Clients = Depends(require_client),
     await db.commit()
     await db.refresh(deal)
     return deal
+

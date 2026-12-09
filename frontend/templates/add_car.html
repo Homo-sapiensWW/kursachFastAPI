@@ -1,181 +1,213 @@
 <!DOCTYPE html>
-<html>
+<html lang="uk">
 <head>
     <meta charset="utf-8">
-    <title>Додати автомобіль - AutoMarket</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Додати авто · AutoMarket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+        /* ===== Підказка ціни ===== */
+        .estimate-actions { margin-top: 10px; }
+
+        .btn-estimate {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 16px;
+            font: inherit; font-size: 14px; font-weight: 500;
+            color: #2563eb; background: #fff;
+            border: 1px solid #93c5fd; border-radius: 10px;
+            cursor: pointer;
+            transition: background .15s, border-color .15s, box-shadow .15s, transform .05s;
+        }
+        .btn-estimate:hover:not(:disabled) { background: #eff6ff; border-color: #2563eb; }
+        .btn-estimate:active:not(:disabled) { transform: translateY(1px); }
+        .btn-estimate:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, .25); }
+        .btn-estimate:disabled { opacity: .6; cursor: default; }
+        .btn-estimate svg { width: 16px; height: 16px; flex: none; }
+
+        .estimate-card {
+            margin-top: 12px; padding: 12px 14px;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; flex-wrap: wrap;
+            background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;
+        }
+        .estimate-label { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 500; color: #475569; }
+        .estimate-price { font-size: 22px; font-weight: 650; line-height: 1.2; color: #1e3a8a; }
+        .estimate-extra { flex-basis: 100%; font-size: 13px; color: #b45309; }
+
+        .btn-apply {
+            padding: 9px 16px;
+            font: inherit; font-size: 14px; font-weight: 500;
+            color: #fff; background: #2563eb;
+            border: 0; border-radius: 10px;
+            cursor: pointer;
+            transition: background .15s, box-shadow .15s, transform .05s;
+        }
+        .btn-apply:hover:not(:disabled) { background: #1d4ed8; }
+        .btn-apply:active:not(:disabled) { transform: translateY(1px); }
+        .btn-apply:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, .35); }
+        .btn-apply:disabled { background: #16a34a; cursor: default; }
+
+        .estimate-msg {
+            margin-top: 12px; padding: 10px 14px;
+            font-size: 14px; color: #92400e;
+            background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
+        }
+    </style>
 </head>
 <body>
-    <!-- Бургер-меню -->
-    <div id="navigation">
-        <input id="menu-toggle" type="checkbox" />
-        <label class="menu-btn" for="menu-toggle">
-            <span></span>
-        </label>
+    <header id="navigation">
+        <a class="brand" href="index.html">AutoMarket</a>
+        <input id="menu-toggle" type="checkbox" aria-label="Меню">
+        <label class="menu-btn" for="menu-toggle"><span></span></label>
         <ul class="menubox" id="menu"></ul>
-    </div>
+    </header>
 
-    <div id="header">
-        <h1>AutoMarket</h1>
-        <p>Панель керування</p>
-    </div>
+    <main class="form-container wide">
+        <h1 class="page-title">Додати автомобіль</h1>
+        <p class="page-sub">Оберіть марку і модель, потім заповніть характеристики.</p>
 
-    <div class="form-container" style="max-width: 700px;">
-        <h2>Додати автомобіль</h2>
-
-        <div class="success-message" id="success" style="display: none;">✓ Автомобіль успішно додано!</div>
+        <div class="success-message" id="success" style="display: none;">Автомобіль додано.</div>
         <div class="error-message" id="error" style="display: none;"></div>
 
-        <!-- ШАГ 1: марка -->
-        <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 2px solid #e0e0e0;">
-            <div class="form-group">
-                <label style="font-size: 16px; font-weight: bold; color: #333;">
-                    📋 КРОК 1: Оберіть марку автомобіля
-                </label>
+        <div class="step">
+            <div class="step-title">Крок 1. Марка</div>
+            <div class="form-group" style="margin-bottom: 0;">
                 <input type="text" id="mark-input" list="marks-list" autocomplete="off"
-                       placeholder="Почніть вводити (Toyota, BMW, Volkswagen...)"
-                       style="width: 100%; padding: 12px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px;">
+                       placeholder="Почніть вводити: Toyota, BMW, Volkswagen...">
                 <datalist id="marks-list"></datalist>
-                <small style="color: #666; font-size: 12px;">
-                    💡 Введіть назву марки або оберіть з підказок. Можна ввести нову марку.
-                </small>
+                <span class="hint">Оберіть марку зі списку або введіть нову.</span>
             </div>
-            <div id="mark-note" style="margin-top: 10px; font-weight: bold;"></div>
+            <div id="mark-note" class="note"></div>
         </div>
 
-        <!-- Марка не обрана -->
-        <div id="no-mark" style="text-align: center; padding: 50px 20px; background: #f9f9f9; border-radius: 8px; border: 2px dashed #ccc;">
-            <p style="font-size: 18px; color: #999; margin: 0;">⬆️ Спочатку оберіть марку вище</p>
-            <p style="font-size: 14px; color: #bbb; margin-top: 10px;">
-                Після вибору марки з'явиться форма для додавання автомобіля
-            </p>
+        <div id="no-mark" class="placeholder-box">
+            <strong>Спочатку оберіть марку</strong>
+            Після цього з'явиться форма автомобіля.
         </div>
 
-        <!-- Основная форма -->
         <form id="car-form" style="display: none;">
+            <div class="step">
+                <div class="step-title">Крок 2. Модель</div>
+                <p id="no-models" class="callout" style="display: none;">У цієї марки ще немає моделей у базі.</p>
 
-            <!-- КРОК 2: модель -->
-            <div style="background: #fff3e0; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 2px solid #ffb74d;">
-                <label style="font-size: 16px; font-weight: bold; color: #333; display: block; margin-bottom: 15px;">
-                    🚗 КРОК 2: Оберіть модель
-                </label>
-
-                <p id="no-models" style="color: #ff6600; margin-bottom: 15px; font-weight: bold; display: none;">
-                    ⚠️ У цієї марки ще немає моделей у БД
-                </p>
-
-                <div id="existing-block" style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 10px; cursor: pointer;">
-                        <input type="radio" name="model_type" value="existing" checked style="margin-right: 8px;">
-                        <strong>Обрати існуючу модель</strong>
+                <div id="existing-block">
+                    <label class="choice">
+                        <input type="radio" name="model_type" value="existing" checked>
+                        Обрати існуючу модель
                     </label>
-                    <div class="form-group" style="margin-left: 25px;">
-                        <select id="model-select" style="width: 100%; padding: 10px;"></select>
+                    <div class="form-group choice-body">
+                        <select id="model-select"></select>
                     </div>
                 </div>
 
                 <div>
-                    <label style="display: block; margin-bottom: 10px; cursor: pointer;">
-                        <input type="radio" name="model_type" value="new" id="radio-new" style="margin-right: 8px;">
-                        <strong>Додати нову модель</strong>
+                    <label class="choice">
+                        <input type="radio" name="model_type" value="new" id="radio-new">
+                        Додати нову модель
                     </label>
-                    <div class="form-group" style="margin-left: 25px;">
-                        <input type="text" id="new-model" placeholder="Введіть назву нової моделі (наприклад: Polo)"
-                               style="width: 100%; padding: 10px;">
-                        <small style="color: #ff6600; font-size: 12px;">⚠️ Нова модель буде автоматично додана до БД</small>
+                    <div class="form-group choice-body" style="margin-bottom: 0;">
+                        <input type="text" id="new-model" placeholder="Назва нової моделі, наприклад Polo">
+                        <span class="hint">Нова модель буде додана до бази автоматично.</span>
                     </div>
                 </div>
             </div>
 
-            <!-- VIN та рік -->
-            <div class="form-row">
+            <div class="step">
+                <div class="step-title">Крок 3. Характеристики</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>VIN</label>
+                        <input type="text" name="vin" maxlength="17" placeholder="17 символів" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Рік випуску</label>
+                        <input type="number" name="year" min="1990" placeholder="2018" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ціна, USD</label>
+                        <input type="number" name="price" min="0" placeholder="15000" required>
+                        <div class="estimate-actions">
+                            <button type="button" id="estimate-btn" class="btn-estimate">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+                                </svg>
+                                <span id="estimate-label">Підказати ціну</span>
+                            </button>
+                        </div>
+                        <div id="estimate-result" style="display: none;"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Пробіг, км</label>
+                        <input type="number" name="mileage" min="0" placeholder="45000" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Тип двигуна</label>
+                        <select name="engine_type" required>
+                            <option value="">Оберіть тип</option>
+                            <option value="Petrol">Бензин</option>
+                            <option value="Diesel">Дизель</option>
+                            <option value="Electric">Електро</option>
+                            <option value="Hybrid">Гібрид</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Об'єм двигуна, л</label>
+                        <input type="number" name="engine_capacity" step="0.1" placeholder="2.5" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Коробка передач</label>
+                        <select name="transmission" required>
+                            <option value="">Оберіть тип</option>
+                            <option value="Manual">Механіка</option>
+                            <option value="Automatic">Автомат</option>
+                            <option value="Robot">Робот</option>
+                            <option value="CVT">CVT</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Привід</label>
+                        <select name="drive_type" required>
+                            <option value="">Оберіть тип</option>
+                            <option value="FWD">Передній</option>
+                            <option value="RWD">Задній</option>
+                            <option value="AWD">Повний</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div class="form-group">
-                    <label>VIN *</label>
-                    <input type="text" name="vin" maxlength="17" placeholder="17 символів" required>
+                    <label>Колір</label>
+                    <input type="text" name="color" placeholder="Чорний">
                 </div>
                 <div class="form-group">
-                    <label>Рік випуску *</label>
-                    <input type="number" name="year" min="1990" placeholder="2018" required>
+                    <label>Опис</label>
+                    <textarea name="description" placeholder="Додаткова інформація про автомобіль"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Фото</label>
+                    <input type="text" name="photo" placeholder="toyota_camry.jpg">
+                    <span class="hint">Ім'я файлу з папки static/image.</span>
                 </div>
             </div>
 
-            <!-- Ціна та пробіг -->
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Ціна (USD) *</label>
-                    <input type="number" name="price" min="0" placeholder="15000" required>
-                </div>
-                <div class="form-group">
-                    <label>Пробіг (км) *</label>
-                    <input type="number" name="mileage" min="0" placeholder="45000" required>
-                </div>
-            </div>
-
-            <!-- Двигун та об'єм -->
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Тип двигуна *</label>
-                    <select name="engine_type" required>
-                        <option value="">Оберіть тип</option>
-                        <option value="Petrol">Бензин</option>
-                        <option value="Diesel">Дизель</option>
-                        <option value="Electric">Електро</option>
-                        <option value="Hybrid">Гібрид</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Об'єм двигуна (L) *</label>
-                    <input type="number" name="engine_capacity" step="0.1" placeholder="2.5" required>
-                </div>
-            </div>
-
-            <!-- Коробка та привід -->
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Коробка передач *</label>
-                    <select name="transmission" required>
-                        <option value="">Оберіть тип</option>
-                        <option value="Manual">Механіка</option>
-                        <option value="Automatic">Автомат</option>
-                        <option value="Robot">Робот</option>
-                        <option value="CVT">CVT</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Привід *</label>
-                    <select name="drive_type" required>
-                        <option value="">Оберіть тип</option>
-                        <option value="FWD">Передній</option>
-                        <option value="RWD">Задній</option>
-                        <option value="AWD">Повний</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Колір -->
-            <div class="form-group">
-                <label>Колір</label>
-                <input type="text" name="color" placeholder="Чорний">
-            </div>
-
-            <!-- Опис -->
-            <div class="form-group">
-                <label>Опис</label>
-                <textarea name="description" placeholder="Додаткова інформація про автомобіль..."></textarea>
-            </div>
-
-            <!-- Фото -->
-            <div class="form-group">
-                <label>Шлях до фото</label>
-                <input type="text" name="photo" placeholder="image/toyota_camry.jpg">
-            </div>
-
-            <button type="submit" id="submit-btn" class="btn-submit" style="background: #2196F3; font-size: 16px; padding: 14px;">
-                ➕ Додати автомобіль
-            </button>
-            <a href="index.html" class="btn-back" style="display: inline-block; margin-top: 15px; width: 100%; text-align: center;">Скасувати</a>
+            <button type="submit" id="submit-btn" class="btn-submit">Додати автомобіль</button>
+            <a href="index.html" class="btn-back">Скасувати</a>
         </form>
-    </div>
+    </main>
 
     <script src="../static/js/api.js"></script>
     <script>
@@ -204,7 +236,7 @@
         }
 
         function showError(text) {
-            errorBox.textContent = '✗ ' + text;
+            errorBox.textContent = text;
             errorBox.style.display = 'block';
             window.scrollTo(0, 0);
         }
@@ -250,11 +282,11 @@
             if (!hasMark) {
                 note.textContent = '';
             } else if (mark) {
-                note.textContent = '✅ Марка обрана: ' + mark.name_mark;
-                note.style.color = '#2e7d32';
+                note.textContent = 'Марка обрана: ' + mark.name_mark;
+                note.className = 'note ok';
             } else {
-                note.textContent = '⚠️ Такої марки ще немає, її буде створено автоматично';
-                note.style.color = '#ff6600';
+                note.textContent = 'Такої марки ще немає, її буде створено автоматично';
+                note.className = 'note warn';
             }
 
             const markModels = mark ? models.filter(m => modelMarkIdOf(m) === markIdOf(mark)) : [];
@@ -368,6 +400,7 @@
                 if (res.ok) {
                     successBox.style.display = 'block';
                     form.reset();
+                    hideEstimate();   // прибираємо підказку ціни від попереднього авто
                     markInput.value = '';
                     window.scrollTo(0, 0);
                     await loadData();   // обновить списки марок и моделей
@@ -383,6 +416,136 @@
                 showError('Не вдалося зв\'язатися із сервером');
             } finally {
                 btn.disabled = false;
+            }
+        });
+
+        // ===== Підказка ціни (ML-модель) =====
+        const estimateBtn = document.getElementById('estimate-btn');
+        const estimateBox = document.getElementById('estimate-result');
+        const estimateLabel = document.getElementById('estimate-label');
+
+        // Найбільший об'єм двигуна, який був у навчальних даних моделі
+        const MAX_TRAINED_CAPACITY = 3.0;
+
+        function hideEstimate() {
+            estimateBox.style.display = 'none';
+            estimateBox.textContent = '';
+            estimateBox.className = '';
+        }
+
+        // Повідомлення (помилки, підказки що заповнити) у жовтій рамці
+        function showEstimateText(text) {
+            estimateBox.textContent = text;
+            estimateBox.className = 'estimate-msg';
+            estimateBox.style.display = 'block';
+        }
+
+        // Якщо змінили будь-яке поле крім самої ціни, стара підказка вже не актуальна
+        form.addEventListener('input', (e) => {
+            if (e.target.name !== 'price') hideEstimate();
+        });
+        // Марка стоїть поза формою, тому слідкуємо за нею окремо
+        markInput.addEventListener('input', hideEstimate);
+
+        estimateBtn.addEventListener('click', async () => {
+            hideEstimate();
+
+            // Бекенд приймає id існуючої моделі, тому для нової моделі оцінки немає
+            const modelId = Number(document.getElementById('model-select').value);
+            if (form.model_type.value !== 'existing' || !modelId) {
+                showEstimateText('Оберіть існуючу модель зі списку (для нової моделі оцінка недоступна)', 'warn');
+                return;
+            }
+            if (form.engine_type.value === 'Electric') {
+                showEstimateText('Для електромобілів оцінка недоступна: модель на них не навчалась', 'warn');
+                return;
+            }
+
+            // Перевіряємо поля, потрібні для оцінки (межі як у схемі PriceEstimateIn)
+            const year = Number(form.year.value);
+            const capacity = Number(form.engine_capacity.value);
+            const missing = [];
+            if (!(year >= 2005 && year <= 2025)) missing.push('рік (2005–2025)');
+            if (form.mileage.value === '') missing.push('пробіг');
+            if (!(capacity > 0 && capacity <= 10)) missing.push('об\'єм двигуна');
+            if (!form.engine_type.value) missing.push('тип двигуна');
+            if (!form.transmission.value) missing.push('коробку передач');
+            if (!form.drive_type.value) missing.push('привід');
+            if (missing.length > 0) {
+                showEstimateText('Заповніть: ' + missing.join(', '), 'warn');
+                return;
+            }
+
+            estimateBtn.disabled = true;
+            estimateLabel.textContent = 'Рахую…';
+            try {
+                const res = await apiFetch(ROUTES.estimatePrice, {
+                    method: 'POST', headers: JSON_HEADERS,
+                    body: JSON.stringify({
+                        id_model: modelId,
+                        year_release: year,
+                        mileage: Number(form.mileage.value),
+                        engine_type: form.engine_type.value,
+                        engine_capacity: capacity,
+                        transmission: form.transmission.value,
+                        drive_type: form.drive_type.value
+                    })
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    const price = Math.round(data.estimated_price);
+
+                    estimateBox.textContent = '';
+                    estimateBox.className = 'estimate-card';
+
+                    // Ліва частина: підпис і сума
+                    const priceBox = document.createElement('div');
+                    const label = document.createElement('span');
+                    label.className = 'estimate-label';
+                    label.textContent = 'Орієнтовна ціна (демо-оцінка)';
+                    const value = document.createElement('div');
+                    value.className = 'estimate-price';
+                    value.textContent = '≈ ' + price.toLocaleString('uk-UA') + ' $';
+                    priceBox.appendChild(label);
+                    priceBox.appendChild(value);
+                    estimateBox.appendChild(priceBox);
+
+                    // Ціну в поле підставляє сам дилер, автоматично нічого не перезаписуємо
+                    const useBtn = document.createElement('button');
+                    useBtn.type = 'button';
+                    useBtn.className = 'btn-apply';
+                    useBtn.textContent = 'Підставити';
+                    useBtn.addEventListener('click', () => {
+                        form.price.value = price;
+                        useBtn.textContent = 'Підставлено ✓';
+                        useBtn.disabled = true;
+                    });
+                    estimateBox.appendChild(useBtn);
+
+                    if (capacity > MAX_TRAINED_CAPACITY) {
+                        const warn = document.createElement('div');
+                        warn.className = 'estimate-extra';
+                        warn.textContent = 'Модель навчена на об\'ємах до ' + MAX_TRAINED_CAPACITY +
+                                           ' л, для цього значення оцінка менш надійна.';
+                        estimateBox.appendChild(warn);
+                    }
+                    estimateBox.style.display = 'flex';
+                } else if (res.status === 404) {
+                    showEstimateText('Модель не знайдено в базі', 'warn');
+                } else if (res.status === 403) {
+                    showEstimateText('Оцінювати ціну можуть тільки дилери', 'warn');
+                } else if (res.status === 422) {
+                    showEstimateText('Перевірте правильність введених даних', 'warn');
+                } else {
+                    showEstimateText(await errorText(res, 'Не вдалося отримати оцінку'), 'warn');
+                }
+            } catch (err) {
+                console.error(err);
+                showEstimateText('Не вдалося зв\'язатися із сервером', 'warn');
+            } finally {
+                estimateBtn.disabled = false;
+                estimateLabel.textContent = 'Підказати ціну';
             }
         });
 

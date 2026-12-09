@@ -1,57 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="uk">
 <head>
     <meta charset="utf-8">
-    <title>AutoMarket - Продаж уживаних автомобілів</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AutoMarket · Автомобілі в наявності</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../static/css/style.css">
 </head>
 <body>
-
-    <div id="header">
-        <h1>AutoMarket</h1>
-        <p>Ваш надійний автомобіль</p>
-    </div>
-
-    <!-- Часы с датой (Лаба 6) -->
-    <div id="clock-container">
-        <div id="date"></div>
-        <div id="time"></div>
-    </div>
-
-    <!--  (лаба 3) -->
-    <div id="navigation">
-        <input id="menu-toggle" type="checkbox" />
-        <label class="menu-btn" for="menu-toggle">
-            <span></span>
-        </label>
+    <header id="navigation">
+        <a class="brand" href="index.html">AutoMarket</a>
+        <input id="menu-toggle" type="checkbox" aria-label="Меню">
+        <label class="menu-btn" for="menu-toggle"><span></span></label>
         <ul class="menubox" id="menu"></ul>
-    </div>
+    </header>
 
-    <!-- (лаба 1-2) -->
-    <div id="content">
-        <div id="sidebar">
-            <h3>Марки</h3>
-            <a href="#" id="all-marks">Всі марки</a>
-            <div id="marks-list"></div>
-        </div>
+    <main>
+        <section class="hero wrap">
+            <h1 class="page-title">Автомобілі в наявності</h1>
+            <p class="page-sub">Оберіть марку або перегляньте всі пропозиції.</p>
+        </section>
 
-        <div id="main">
-            <h2>Актуальні пропозиції</h2>
+        <div class="wrap">
+            <nav id="sidebar" class="chips" aria-label="Марки">
+                <a href="#" id="all-marks" class="active">Всі марки</a>
+                <div id="marks-list"></div>
+            </nav>
+
             <div id="cars"></div>
-            <p id="empty" style="display: none;">Автомобілі не знайдені</p>
-            <a href="#" class="btn-buy" id="load-more" style="display: none;">Показати ще</a>
+            <p id="empty" class="empty-note" style="display: none;">Автомобілі не знайдені</p>
+            <div class="more"><a href="#" class="btn-back" id="load-more" style="display: none;">Показати ще</a></div>
         </div>
-    </div>
+    </main>
 
-    <div id="footer">
-        <p>AutoMarket - надійний партнер у виборі вашого автомобіля з 2010 року</p>
-        <p>Телефон: +38 (050) 123-45-67 | Email: info@automarket.ua</p>
-    </div>
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>AutoMarket</p>
+            <p>+38 (050) 123-45-67, info@automarket.ua</p>
+        </div>
+    </footer>
 
     <script src="../static/js/api.js"></script>
     <script>
         renderMenu();
 
+        const ENGINE = { Petrol: 'бензин', Diesel: 'дизель', Hybrid: 'гібрид', Electric: 'електро' };
         const LIMIT = 20;
         let skip = 0;
         let markId = null;
@@ -64,6 +59,11 @@
             if (className) node.className = className;
             if (text !== undefined) node.textContent = text;
             return node;
+        }
+
+        function setActive(link) {
+            document.querySelectorAll('.chips a').forEach(a => a.classList.remove('active'));
+            link.classList.add('active');
         }
 
         function formatNumber(n) {
@@ -80,7 +80,8 @@
             const imageBox = el('div', 'car-image');
             if (car.photos && car.photos.length > 0) {
                 const img = document.createElement('img');
-                img.src = '../static/image/' + car.photos[0].photo_path;
+                img.src = photoUrl(car.photos[0].photo_path);
+                img.loading = 'lazy';
                 img.alt = title;
                 imageBox.appendChild(img);
             } else {
@@ -90,8 +91,8 @@
             const info = el('div', 'car-info');
             info.appendChild(el('h3', null, title));
             info.appendChild(el('p', 'car-details',
-                'Пробіг: ' + formatNumber(car.mileage) + ' км | Двигун: ' +
-                car.engine_capacity + ' L ' + car.engine_type));
+                formatNumber(car.mileage) + ' км, ' + Number(car.engine_capacity).toFixed(1) + ' л, ' +
+                (ENGINE[car.engine_type] || car.engine_type)));
             info.appendChild(el('p', 'car-description', car.description || ''));
             info.appendChild(el('p', 'car-price', formatNumber(car.price) + ' USD'));
             const buy = el('a', 'btn-buy', 'Купити');
@@ -135,7 +136,7 @@
                 markNames[id] = m.name_mark;
                 const a = el('a', null, m.name_mark);
                 a.href = '#';
-                a.addEventListener('click', (e) => { e.preventDefault(); markId = id; loadCars(true); });
+                a.addEventListener('click', (e) => { e.preventDefault(); markId = id; setActive(a); loadCars(true); });
                 list.appendChild(a);
             });
             models.forEach(m => {
@@ -143,7 +144,7 @@
             });
 
             document.getElementById('all-marks').addEventListener('click', (e) => {
-                e.preventDefault(); markId = null; loadCars(true);
+                e.preventDefault(); markId = null; setActive(e.currentTarget); loadCars(true);
             });
             document.getElementById('load-more').addEventListener('click', (e) => {
                 e.preventDefault(); loadCars(false);
@@ -152,21 +153,6 @@
             loadCars(true);
         }
         init();
-
-        // часы (лаба 6)
-        function updateClock() {
-            const now = new Date();
-            const days = ['Неділя', 'Понеділок', 'Вівторок', 'Середа', 'Четвер', 'П\'ятниця', 'Субота'];
-            const months = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня',
-                            'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
-            const pad = n => String(n).padStart(2, '0');
-            document.getElementById('date').textContent =
-                days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear() + ' р.';
-            document.getElementById('time').textContent =
-                pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
-        }
-        updateClock();
-        setInterval(updateClock, 1000);
     </script>
 </body>
 </html>
