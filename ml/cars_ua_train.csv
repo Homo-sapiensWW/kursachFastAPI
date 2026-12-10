@@ -1,0 +1,262 @@
+mark,name_model,year_release,mileage,engine_capacity,engine_type,transmission,drive_type,price
+Volkswagen,Passat,2012,252145,2.0,Diesel,Robot,FWD,12100
+Volkswagen,Passat,2014,90958,1.8,Petrol,Automatic,FWD,13900
+Volkswagen,Passat,2014,275655,1.8,Petrol,Automatic,FWD,10300
+Volkswagen,Passat,2016,219860,2.0,Diesel,Manual,FWD,14300
+Volkswagen,Passat,2018,73280,2.0,Petrol,Robot,AWD,21700
+Volkswagen,Passat,2018,216686,2.5,Petrol,Automatic,FWD,14000
+Volkswagen,Passat,2021,111761,2.0,Diesel,Manual,FWD,21700
+Volkswagen,Passat,2023,28041,2.5,Petrol,Automatic,FWD,27300
+Volkswagen,Passat,2023,67893,2.5,Petrol,Automatic,FWD,25600
+Volkswagen,Passat,2025,21579,2.0,Diesel,Robot,FWD,33700
+Mercedes,W220,2005,460000,3.2,Diesel,Automatic,RWD,8700
+Toyota,Camry,2013,178592,3.5,Petrol,Automatic,FWD,18100
+Toyota,Camry,2015,87312,2.5,Petrol,Automatic,FWD,21100
+Toyota,Camry,2015,257448,3.5,Petrol,Automatic,FWD,17000
+Toyota,Camry,2017,155969,3.5,Petrol,Automatic,FWD,22000
+Toyota,Camry,2019,68972,2.5,Petrol,Automatic,FWD,26300
+Toyota,Camry,2019,190833,3.5,Petrol,Automatic,FWD,21700
+Toyota,Camry,2021,72416,2.5,Hybrid,CVT,FWD,30300
+Toyota,Camry,2023,25089,2.5,Hybrid,CVT,FWD,36100
+Toyota,Camry,2023,73279,2.5,Petrol,Automatic,FWD,30400
+Toyota,Camry,2025,18283,2.5,Petrol,Automatic,FWD,38500
+Mercedes,E220,2010,367680,2.0,Diesel,Automatic,AWD,12800
+Mercedes,E220,2012,173540,2.2,Diesel,Automatic,RWD,17400
+Mercedes,E220,2012,460000,2.0,Diesel,Automatic,RWD,11500
+Mercedes,E220,2014,217570,2.0,Diesel,Automatic,AWD,21400
+Mercedes,E220,2016,135678,2.0,Diesel,Automatic,RWD,25300
+Mercedes,E220,2016,327782,2.0,Diesel,Automatic,RWD,17500
+Mercedes,E220,2019,145148,2.0,Diesel,Automatic,AWD,30300
+Mercedes,E220,2021,52534,2.0,Diesel,Automatic,AWD,41400
+Mercedes,E220,2021,179447,2.0,Diesel,Automatic,AWD,32500
+Mercedes,E220,2023,58013,2.2,Diesel,Automatic,RWD,42900
+BMW,X5,2014,206029,3.0,Hybrid,Automatic,AWD,29400
+BMW,X5,2016,125586,3.0,Diesel,Automatic,AWD,40400
+BMW,X5,2016,331812,3.0,Diesel,Automatic,AWD,26200
+BMW,X5,2018,136266,3.0,Petrol,Automatic,AWD,38900
+BMW,X5,2020,61561,3.0,Petrol,Automatic,AWD,52000
+BMW,X5,2020,134246,3.0,Hybrid,Automatic,AWD,49300
+BMW,X5,2021,97949,3.0,Diesel,Automatic,AWD,58100
+BMW,X5,2023,28972,3.0,Petrol,Automatic,AWD,70100
+BMW,X5,2023,95139,3.0,Diesel,Automatic,AWD,65700
+BMW,X5,2025,19485,3.0,Diesel,Automatic,AWD,89300
+Toyota,Corolla,2013,207682,1.8,Hybrid,CVT,FWD,11800
+Toyota,Corolla,2015,94884,1.8,Hybrid,CVT,FWD,15200
+Toyota,Corolla,2015,289286,1.6,Petrol,Manual,FWD,8600
+Toyota,Corolla,2017,156626,1.8,Hybrid,CVT,FWD,14900
+Toyota,Corolla,2019,73089,1.6,Petrol,Manual,FWD,15400
+Toyota,Corolla,2019,184274,1.6,Petrol,Manual,FWD,12600
+Toyota,Corolla,2021,78060,1.6,Petrol,CVT,FWD,18000
+Toyota,Corolla,2023,28364,1.8,Hybrid,CVT,FWD,23200
+Toyota,Corolla,2023,81879,1.6,Petrol,CVT,FWD,19400
+Toyota,Corolla,2025,15933,1.8,Hybrid,CVT,FWD,27400
+Honda,Civic,2013,223259,2.0,Petrol,CVT,FWD,10000
+Honda,Civic,2015,90317,2.0,Petrol,CVT,FWD,13500
+Honda,Civic,2015,259624,1.8,Petrol,Manual,FWD,9100
+Honda,Civic,2017,146247,1.5,Petrol,CVT,FWD,14700
+Honda,Civic,2019,71619,2.0,Petrol,CVT,FWD,17100
+Honda,Civic,2019,164191,1.5,Petrol,CVT,FWD,15500
+Honda,Civic,2021,68790,1.8,Petrol,Manual,FWD,17600
+Honda,Civic,2023,26628,2.0,Petrol,CVT,FWD,22500
+Honda,Civic,2023,70886,1.5,Petrol,CVT,FWD,22300
+Honda,Civic,2025,15553,1.5,Petrol,CVT,FWD,27700
+Honda,CR-V,2014,190612,2.0,Hybrid,CVT,AWD,16600
+Honda,CR-V,2016,93124,1.5,Petrol,CVT,AWD,19900
+Honda,CR-V,2016,254034,2.0,Hybrid,CVT,AWD,16100
+Honda,CR-V,2018,122166,1.5,Petrol,CVT,AWD,21100
+Honda,CR-V,2020,57670,2.0,Petrol,Automatic,FWD,23600
+Honda,CR-V,2020,161111,2.0,Hybrid,CVT,AWD,22100
+Honda,CR-V,2021,87875,2.0,Petrol,Automatic,FWD,23100
+Honda,CR-V,2023,29291,2.0,Hybrid,CVT,AWD,34000
+Honda,CR-V,2023,67280,1.5,Petrol,CVT,AWD,29600
+Honda,CR-V,2025,16415,2.4,Petrol,CVT,AWD,34100
+Mazda,CX-5,2014,170078,2.0,Petrol,Automatic,FWD,13700
+Mazda,CX-5,2016,75714,2.5,Petrol,Automatic,AWD,19000
+Mazda,CX-5,2016,235881,2.0,Petrol,Automatic,FWD,13400
+Mazda,CX-5,2018,146081,2.0,Petrol,Automatic,FWD,17100
+Mazda,CX-5,2020,47934,2.5,Petrol,Automatic,AWD,25000
+Mazda,CX-5,2020,146082,2.0,Petrol,Automatic,FWD,18800
+Mazda,CX-5,2021,90079,2.5,Petrol,Automatic,AWD,24200
+Mazda,CX-5,2023,27546,2.0,Petrol,Automatic,FWD,26300
+Mazda,CX-5,2023,67858,2.5,Petrol,Automatic,AWD,27100
+Mazda,CX-5,2025,14550,2.5,Petrol,Automatic,AWD,33400
+Nissan,Qashqai,2013,311451,1.6,Diesel,CVT,AWD,9400
+Nissan,Qashqai,2015,127644,1.5,Diesel,Manual,FWD,12700
+Nissan,Qashqai,2015,357518,1.5,Diesel,Manual,FWD,8500
+Nissan,Qashqai,2017,194935,1.5,Diesel,Manual,FWD,13100
+Nissan,Qashqai,2019,94318,1.5,Diesel,Manual,FWD,17300
+Nissan,Qashqai,2019,158741,1.3,Petrol,CVT,FWD,15700
+Nissan,Qashqai,2021,102420,1.5,Diesel,Manual,FWD,17800
+Nissan,Qashqai,2023,25364,2.0,Petrol,CVT,AWD,26000
+Nissan,Qashqai,2023,101372,1.5,Diesel,Manual,FWD,20000
+Nissan,Qashqai,2025,20572,1.6,Diesel,CVT,AWD,28100
+Hyundai,Elantra,2013,226538,1.6,Petrol,Automatic,FWD,8200
+Hyundai,Elantra,2015,97454,1.6,Petrol,Automatic,FWD,11600
+Hyundai,Elantra,2015,301922,1.6,Petrol,Manual,FWD,6900
+Hyundai,Elantra,2017,152457,2.0,Petrol,CVT,FWD,11800
+Hyundai,Elantra,2019,70668,1.6,Petrol,Manual,FWD,13100
+Hyundai,Elantra,2019,179522,2.0,Petrol,CVT,FWD,11800
+Hyundai,Elantra,2021,69682,1.6,Petrol,Automatic,FWD,15600
+Hyundai,Elantra,2023,21994,1.6,Petrol,Manual,FWD,18300
+Hyundai,Elantra,2023,81819,2.0,Petrol,CVT,FWD,17500
+Hyundai,Elantra,2025,16918,1.6,Petrol,Manual,FWD,20500
+Ford,Focus,2012,314525,1.5,Diesel,Manual,FWD,6400
+Ford,Focus,2014,107259,1.5,Petrol,Automatic,FWD,9600
+Ford,Focus,2014,301111,1.5,Petrol,Automatic,FWD,6500
+Ford,Focus,2016,185077,1.5,Diesel,Manual,FWD,9800
+Ford,Focus,2018,111460,1.5,Diesel,Manual,FWD,12100
+Ford,Focus,2018,186051,1.5,Petrol,Automatic,FWD,10100
+Ford,Focus,2020,98443,1.5,Petrol,Automatic,FWD,14000
+Ford,Focus,2022,29389,1.0,Petrol,Manual,FWD,15900
+Ford,Focus,2022,88986,1.0,Petrol,Manual,FWD,14000
+Ford,Focus,2024,29550,1.0,Petrol,Manual,FWD,18800
+Renault,Megane,2012,202351,1.3,Petrol,Robot,FWD,7600
+Renault,Megane,2014,121238,1.3,Petrol,Robot,FWD,10000
+Renault,Megane,2014,362121,1.5,Diesel,Robot,FWD,7000
+Renault,Megane,2016,146867,1.3,Petrol,Robot,FWD,10300
+Renault,Megane,2018,113362,1.5,Diesel,Manual,FWD,12300
+Renault,Megane,2018,258794,1.5,Diesel,Robot,FWD,9800
+Renault,Megane,2019,167570,1.5,Diesel,Robot,FWD,12500
+Renault,Megane,2021,40718,1.3,Petrol,Robot,FWD,16500
+Renault,Megane,2021,158672,1.5,Diesel,Robot,FWD,14000
+Renault,Megane,2023,56166,1.5,Diesel,Manual,FWD,18000
+Skoda,Octavia,2013,192468,1.4,Petrol,Robot,FWD,10800
+Skoda,Octavia,2015,149592,2.0,Diesel,Robot,FWD,14600
+Skoda,Octavia,2015,283489,1.5,Petrol,Manual,FWD,9100
+Skoda,Octavia,2017,201593,2.0,Diesel,Robot,FWD,14800
+Skoda,Octavia,2019,69181,1.5,Petrol,Manual,FWD,17100
+Skoda,Octavia,2019,170329,1.5,Petrol,Manual,FWD,13600
+Skoda,Octavia,2021,102071,1.6,Diesel,Manual,FWD,18000
+Skoda,Octavia,2023,26427,1.5,Petrol,Manual,FWD,22400
+Skoda,Octavia,2023,76912,1.4,Petrol,Robot,FWD,21700
+Skoda,Octavia,2025,22876,2.0,Diesel,Robot,FWD,30300
+Skoda,Superb,2013,193316,2.0,Petrol,Robot,FWD,13000
+Skoda,Superb,2015,90259,1.8,Petrol,Manual,FWD,15900
+Skoda,Superb,2015,249662,1.8,Petrol,Manual,FWD,11900
+Skoda,Superb,2017,159231,1.8,Petrol,Manual,FWD,15500
+Skoda,Superb,2019,73381,2.0,Petrol,Robot,FWD,22300
+Skoda,Superb,2019,227562,2.0,Diesel,Robot,AWD,18900
+Skoda,Superb,2021,90232,1.8,Petrol,Manual,FWD,22400
+Skoda,Superb,2023,29580,2.0,Petrol,Robot,FWD,31300
+Skoda,Superb,2023,79476,1.8,Petrol,Manual,FWD,25200
+Skoda,Superb,2025,16916,2.0,Petrol,Robot,FWD,37700
+Volkswagen,Tiguan,2014,218675,2.0,Petrol,Automatic,AWD,13700
+Volkswagen,Tiguan,2016,91274,2.0,Petrol,Automatic,AWD,19200
+Volkswagen,Tiguan,2016,317024,2.0,Diesel,Robot,AWD,14100
+Volkswagen,Tiguan,2018,129465,2.0,Petrol,Automatic,AWD,20400
+Volkswagen,Tiguan,2020,56119,1.4,Petrol,Robot,FWD,23000
+Volkswagen,Tiguan,2020,150581,2.0,Petrol,Automatic,AWD,21000
+Volkswagen,Tiguan,2021,109619,2.0,Diesel,Robot,AWD,26000
+Volkswagen,Tiguan,2023,29592,2.0,Petrol,Automatic,AWD,31900
+Volkswagen,Tiguan,2023,75785,1.4,Petrol,Robot,FWD,26100
+Volkswagen,Tiguan,2025,14582,2.0,Petrol,Automatic,AWD,38400
+Volkswagen,Touareg,2014,196582,3.0,Petrol,Automatic,AWD,22200
+Volkswagen,Touareg,2016,126463,3.0,Diesel,Automatic,AWD,33700
+Volkswagen,Touareg,2016,272337,3.0,Petrol,Automatic,AWD,21500
+Volkswagen,Touareg,2018,140587,3.0,Petrol,Automatic,AWD,31500
+Volkswagen,Touareg,2020,69042,3.0,Diesel,Automatic,AWD,46600
+Volkswagen,Touareg,2020,157162,3.0,Petrol,Automatic,AWD,35100
+Volkswagen,Touareg,2021,101591,3.0,Diesel,Automatic,AWD,45300
+Volkswagen,Touareg,2023,23886,3.0,Petrol,Automatic,AWD,56000
+Volkswagen,Touareg,2023,69934,3.0,Petrol,Automatic,AWD,51200
+Volkswagen,Touareg,2025,20943,3.0,Diesel,Automatic,AWD,70200
+Audi,A4,2013,207935,2.0,Petrol,Robot,FWD,12200
+Audi,A4,2015,130075,2.0,Diesel,Robot,FWD,17100
+Audi,A4,2015,259088,2.0,Petrol,Robot,FWD,12300
+Audi,A4,2017,165490,2.0,Petrol,Robot,FWD,16800
+Audi,A4,2019,65393,2.0,Petrol,Robot,FWD,22900
+Audi,A4,2019,235544,2.0,Diesel,Robot,FWD,18000
+Audi,A4,2021,108720,2.0,Diesel,Robot,FWD,25600
+Audi,A4,2023,35991,2.0,Diesel,Manual,FWD,29600
+Audi,A4,2023,75234,2.0,Petrol,Robot,AWD,30900
+Audi,A4,2025,19689,2.0,Diesel,Manual,FWD,35100
+Audi,Q5,2014,178660,2.0,Petrol,Robot,AWD,17700
+Audi,Q5,2016,99480,2.0,Petrol,Robot,AWD,23500
+Audi,Q5,2016,248089,2.0,Petrol,Robot,AWD,17400
+Audi,Q5,2018,157772,3.0,Diesel,Automatic,AWD,27200
+Audi,Q5,2020,57778,2.0,Petrol,Robot,AWD,32500
+Audi,Q5,2020,176038,2.0,Diesel,Robot,AWD,28200
+Audi,Q5,2021,85478,2.0,Petrol,Robot,AWD,32100
+Audi,Q5,2023,42751,3.0,Diesel,Automatic,AWD,45300
+Audi,Q5,2023,78845,2.0,Petrol,Robot,AWD,38200
+Audi,Q5,2025,16548,2.0,Petrol,Robot,AWD,48300
+Audi,A8,2012,309360,3.0,Diesel,Automatic,AWD,20400
+Audi,A8,2014,109641,4.0,Petrol,Automatic,AWD,29400
+Audi,A8,2014,320624,4.0,Petrol,Automatic,AWD,20200
+Audi,A8,2016,194617,3.0,Diesel,Automatic,AWD,32000
+Audi,A8,2018,83368,3.0,Diesel,Automatic,AWD,44500
+Audi,A8,2018,251460,3.0,Diesel,Automatic,AWD,33000
+Audi,A8,2020,131982,3.0,Diesel,Automatic,AWD,48600
+Audi,A8,2022,37788,3.0,Petrol,Automatic,AWD,61000
+Audi,A8,2022,117866,3.0,Diesel,Automatic,AWD,58400
+Audi,A8,2024,31015,4.0,Petrol,Automatic,AWD,83900
+BMW,3 Series,2013,201351,2.0,Petrol,Automatic,AWD,14600
+BMW,3 Series,2015,116182,2.0,Petrol,Automatic,AWD,19600
+BMW,3 Series,2015,278170,2.0,Petrol,Automatic,AWD,13900
+BMW,3 Series,2017,195386,2.0,Diesel,Automatic,RWD,19700
+BMW,3 Series,2019,62987,2.0,Petrol,Automatic,RWD,25800
+BMW,3 Series,2019,185063,2.0,Petrol,Automatic,AWD,21200
+BMW,3 Series,2021,114492,2.0,Diesel,Automatic,AWD,28800
+BMW,3 Series,2023,37431,2.0,Diesel,Automatic,AWD,38600
+BMW,3 Series,2023,106777,2.0,Diesel,Automatic,RWD,31800
+BMW,3 Series,2025,15134,2.0,Petrol,Automatic,AWD,45300
+BMW,5 Series,2013,233216,3.0,Petrol,Automatic,AWD,18500
+BMW,5 Series,2015,154328,3.0,Diesel,Automatic,AWD,28400
+BMW,5 Series,2015,381078,2.0,Diesel,Automatic,RWD,16100
+BMW,5 Series,2017,207332,2.0,Diesel,Automatic,RWD,26100
+BMW,5 Series,2019,74165,2.0,Petrol,Automatic,AWD,36600
+BMW,5 Series,2019,169179,3.0,Petrol,Automatic,AWD,31100
+BMW,5 Series,2021,83068,3.0,Petrol,Automatic,AWD,42800
+BMW,5 Series,2023,26720,2.0,Petrol,Automatic,AWD,53200
+BMW,5 Series,2023,78182,2.0,Petrol,Automatic,AWD,47600
+BMW,5 Series,2025,17543,2.0,Petrol,Automatic,AWD,66000
+Mercedes-Benz,C-Class,2014,189970,1.5,Petrol,Automatic,RWD,15000
+Mercedes-Benz,C-Class,2016,84344,2.0,Petrol,Automatic,AWD,22800
+Mercedes-Benz,C-Class,2016,223986,1.5,Petrol,Automatic,RWD,15900
+Mercedes-Benz,C-Class,2018,181651,2.0,Diesel,Automatic,RWD,22000
+Mercedes-Benz,C-Class,2020,44883,1.5,Petrol,Automatic,RWD,28400
+Mercedes-Benz,C-Class,2020,208971,2.0,Diesel,Automatic,RWD,22500
+Mercedes-Benz,C-Class,2021,79790,2.0,Petrol,Automatic,AWD,30500
+Mercedes-Benz,C-Class,2023,30584,2.0,Diesel,Automatic,RWD,38000
+Mercedes-Benz,C-Class,2023,73261,1.5,Petrol,Automatic,RWD,32200
+Mercedes-Benz,C-Class,2025,17820,1.5,Petrol,Automatic,RWD,41500
+Mercedes-Benz,E-Class,2013,277734,2.0,Diesel,Automatic,RWD,19000
+Mercedes-Benz,E-Class,2015,106316,3.0,Diesel,Automatic,AWD,29900
+Mercedes-Benz,E-Class,2015,330288,3.0,Diesel,Automatic,AWD,20800
+Mercedes-Benz,E-Class,2017,165676,2.0,Diesel,Automatic,AWD,31400
+Mercedes-Benz,E-Class,2019,81440,2.0,Diesel,Automatic,RWD,37800
+Mercedes-Benz,E-Class,2019,245919,2.0,Diesel,Automatic,RWD,27700
+Mercedes-Benz,E-Class,2021,106936,2.0,Diesel,Automatic,RWD,40500
+Mercedes-Benz,E-Class,2023,31168,2.0,Diesel,Automatic,RWD,53200
+Mercedes-Benz,E-Class,2023,73053,2.0,Petrol,Automatic,AWD,50200
+Mercedes-Benz,E-Class,2025,18924,2.0,Diesel,Automatic,AWD,67600
+Mercedes-Benz,GLS-Class,2016,151947,4.0,Petrol,Automatic,AWD,45700
+Mercedes-Benz,GLS-Class,2018,63420,3.0,Petrol,Automatic,AWD,56500
+Mercedes-Benz,GLS-Class,2018,211646,3.0,Petrol,Automatic,AWD,41500
+Mercedes-Benz,GLS-Class,2019,133258,3.0,Diesel,Automatic,AWD,58400
+Mercedes-Benz,GLS-Class,2020,74156,3.0,Diesel,Automatic,AWD,69900
+Mercedes-Benz,GLS-Class,2020,163075,4.0,Petrol,Automatic,AWD,57100
+Mercedes-Benz,GLS-Class,2022,84134,3.0,Diesel,Automatic,AWD,78100
+Mercedes-Benz,GLS-Class,2024,15439,4.0,Petrol,Automatic,AWD,105400
+Mercedes-Benz,GLS-Class,2024,67513,3.0,Diesel,Automatic,AWD,91700
+Mercedes-Benz,GLS-Class,2025,15985,4.0,Petrol,Automatic,AWD,114800
+Lexus,IS,2014,176262,2.0,Petrol,Automatic,RWD,17000
+Lexus,IS,2016,93961,2.5,Hybrid,CVT,RWD,23000
+Lexus,IS,2016,257732,2.0,Petrol,Automatic,RWD,15800
+Lexus,IS,2018,125814,2.0,Petrol,Automatic,RWD,22300
+Lexus,IS,2020,50313,2.0,Petrol,Automatic,RWD,29000
+Lexus,IS,2020,160782,3.5,Petrol,Automatic,AWD,25400
+Lexus,IS,2021,73143,3.5,Petrol,Automatic,AWD,31000
+Lexus,IS,2023,30033,3.5,Petrol,Automatic,AWD,39400
+Lexus,IS,2023,72918,2.0,Petrol,Automatic,RWD,32800
+Lexus,IS,2025,16715,2.5,Hybrid,CVT,RWD,45600
+Land Rover,Discovery,2014,191821,3.0,Petrol,Automatic,AWD,22800
+Land Rover,Discovery,2016,112057,3.0,Diesel,Automatic,AWD,34100
+Land Rover,Discovery,2016,237240,3.0,Petrol,Automatic,AWD,23700
+Land Rover,Discovery,2018,126213,3.0,Petrol,Automatic,AWD,34600
+Land Rover,Discovery,2020,60935,3.0,Petrol,Automatic,AWD,43200
+Land Rover,Discovery,2020,157768,3.0,Petrol,Automatic,AWD,37100
+Land Rover,Discovery,2021,100992,3.0,Diesel,Automatic,AWD,48100
+Land Rover,Discovery,2023,24960,3.0,Petrol,Automatic,AWD,59700
+Land Rover,Discovery,2023,74765,3.0,Petrol,Automatic,AWD,54900
+Land Rover,Discovery,2025,19146,3.0,Diesel,Automatic,AWD,75300
