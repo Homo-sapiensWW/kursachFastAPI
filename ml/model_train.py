@@ -6,7 +6,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.impute import SimpleImputer
 import joblib
-data = pd.read_csv('cars_for_api (1).csv')
+data = pd.read_csv('cars_ua_train.csv')
 y = data.price
 X = data.drop(['price'], axis=1)
 
