@@ -8,9 +8,11 @@ A small static HTML/JS frontend talks to the API.
 This is a rewrite of my Flask university coursework (single file, SQLite) into a structured, async API with JWT authentication and role-based access.
 
 <!-- TODO: add 2-3 screenshots here (catalog, dealer panel, Swagger UI) -->
-<img width="1589" height="838" alt="image" src="https://github.com/user-attachments/assets/f7284bb2-5317-4a1a-ade5-b2064871d847" />
-<img width="1540" height="729" alt="image" src="https://github.com/user-attachments/assets/b8f254c4-0a8a-4b5c-a613-ab94cc5b2a73" />
-<img width="1723" height="880" alt="image" src="https://github.com/user-attachments/assets/3009e40c-6d69-4ae7-a271-02be92f76742" />
+
+<img width="1569" height="902" alt="Снимок экрана 2026-12-14 145257" src="https://github.com/user-attachments/assets/12b9699b-1386-43a0-a370-bc61e5647c30" />
+<img width="1183" height="637" alt="Снимок экрана 2026-12-14 145310" src="https://github.com/user-attachments/assets/e11cccae-3a10-43c9-8a67-4c82e7d701e0" />
+<img width="1519" height="840" alt="Снимок экрана 2026-12-14 145325" src="https://github.com/user-attachments/assets/6ded2ce0-9909-4592-90f5-81ab5e2c68ff" />
+
 
 ## Features
 
