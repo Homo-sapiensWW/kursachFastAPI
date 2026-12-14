@@ -12,6 +12,7 @@ This is a rewrite of my Flask university coursework (single file, SQLite) into a
 <img width="1569" height="902" alt="Снимок экрана 2026-12-14 145257" src="https://github.com/user-attachments/assets/12b9699b-1386-43a0-a370-bc61e5647c30" />
 <img width="1183" height="637" alt="Снимок экрана 2026-12-14 145310" src="https://github.com/user-attachments/assets/e11cccae-3a10-43c9-8a67-4c82e7d701e0" />
 <img width="1519" height="840" alt="Снимок экрана 2026-12-14 145325" src="https://github.com/user-attachments/assets/6ded2ce0-9909-4592-90f5-81ab5e2c68ff" />
+<img width="919" height="809" alt="image" src="https://github.com/user-attachments/assets/b1de8252-9832-4d9f-9f69-c5ad144f90ca" />
 
 
 ## Features
@@ -43,12 +44,12 @@ This is a rewrite of my Flask university coursework (single file, SQLite) into a
 | Validation | Pydantic v2 |
 | Auth | JWT (PyJWT), passlib + bcrypt, role-based dependencies |
 | Frontend | Static HTML + vanilla JS (`fetch`), no framework |
-
+| Machine Learning| sklearn + pandas |
 ## Project structure
 
 ```
 app/          models, schemas, database setup, auth helpers
-routers/      API routers (auth, cars, deals, dealer)
+routers/      API routers (auth, cars, deals, dealer, ml)
 frontend/     static pages and JS client
 main.py       application entry point, CORS
 ```
@@ -71,7 +72,7 @@ Interactive documentation is available at `/docs` (Swagger UI) when the server i
 | PATCH | `/dealer/{id}/confirm`, `/dealer/{id}/reject` | dealer | Process a request |
 | GET | `/dealer/dealer_stats` | dealer | Dealer statistics |
 | GET | `/deals/all_deals` | dealer | All deals with filters |
-
+| POST | `/ml/estimate_price` | dealer | Estimated price for car
 ## Getting started
 
 1. Clone the repository and create a virtual environment:
