@@ -27,6 +27,7 @@ This is a rewrite of my Flask university coursework (single file, SQLite) into a
 - Add makes, models and cars (with a photo)
 - List of pending requests: confirm or reject
 - Personal statistics and a list of all deals with filters (status, dealer, dates)
+- Can use model prediction for a car price (estimated price)
 
 **Business rules**
 - Creating a request reserves the car immediately (it disappears from the catalog)
@@ -44,13 +45,14 @@ This is a rewrite of my Flask university coursework (single file, SQLite) into a
 | Validation | Pydantic v2 |
 | Auth | JWT (PyJWT), passlib + bcrypt, role-based dependencies |
 | Frontend | Static HTML + vanilla JS (`fetch`), no framework |
-| Machine Learning| sklearn + pandas |
+| Machine Learning| scikit-learn + pandas |
 ## Project structure
 
 ```
 app/          models, schemas, database setup, auth helpers
 routers/      API routers (auth, cars, deals, dealer, ml)
 frontend/     static pages and JS client
+ml/           data, trained model and model.joblib
 main.py       application entry point, CORS
 ```
 
@@ -90,7 +92,7 @@ Interactive documentation is available at `/docs` (Swagger UI) when the server i
    DB_LINK=postgresql+asyncpg://user:password@host/dbname
    SECRET_KEY=<a long random string>
    ```
-
+Model already in repo, so you dont need to run model.train.py
 3. Start the server:
    ```bash
    uvicorn main:app --reload
@@ -98,5 +100,5 @@ Interactive documentation is available at `/docs` (Swagger UI) when the server i
    The tables are created on startup.
 
 
-5. Open `frontend/templates/login.html` through a static server and make sure its origin is listed in the CORS settings in `main.py`.
+4. Open `frontend/templates/login.html` through a static server and make sure its origin is listed in the CORS settings in `main.py`.
 
