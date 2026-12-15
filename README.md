@@ -93,6 +93,7 @@ Interactive documentation is available at `/docs` (Swagger UI) when the server i
    SECRET_KEY=<a long random string>
    ```
 Model already in repo, so you dont need to run model.train.py
+
 3. Start the server:
    ```bash
    uvicorn main:app --reload
